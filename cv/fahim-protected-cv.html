@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional CV - Md Hojaifa Mia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        /* Disable text selection */
+        * {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+            -webkit-touch-callout: none !important;
+            -webkit-tap-highlight-color: transparent !important;
+        }
+        
+        /* Disable drag and drop */
+        * {
+            -webkit-user-drag: none !important;
+            -khtml-user-drag: none !important;
+            -moz-user-drag: none !important;
+            -o-user-drag: none !important;
+            user-drag: none !important;
+        }
+        
+        /* Disable right-click context menu */
+        body {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.4;
+        }
+        
+        /* Disable print styles */
+        @media print {
+            body {
+                display: none !important;
+            }
+            * {
+                display: none !important;
+            }
+        }
+        
+        /* Disable F12 developer tools overlay */
+        .dev-tools-warning {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            font-size: 24px;
+            text-align: center;
+        }
+        
+        /* Blur content when dev tools detected */
+        .protected-content {
+            transition: filter 0.3s ease;
+        }
+        
+        .protected-content.blurred {
+            filter: blur(10px);
+            pointer-events: none;
+        }
+        
+        .cv-container {
+            max-width: 8.5in;
+            min-height: 11in;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #1f2937;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+        }
+
+        .job-title {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .date-location {
+            font-size: 12px;
+            color: #4b5563;
+        }
+        
+        .bullet-point {
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 4px;
+        }
+        
+        .skill-category {
+            font-weight: 600;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+        
+        .skill-list {
+            font-size: 12px;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+        
+        .photo-placeholder {
+            width: 120px;
+            height: 150px;
+            border: 2px dashed #d1d5db;
+            border-radius: 8px;
+            background-color: #f9fafb;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+            font-size: 12px;
+            text-align: center;
+        }
+        
+         .profile-photo {
+            width: 120px;
+            height: 150px;
+            border: 3px solid #e5e7eb;
+            border-radius: 12px;
+            object-fit: cover;
+            object-position: center top;
+            background-color: #f9fafb;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+                /* Disable image saving */
+        img {
+            pointer-events: none;
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-drag: none;
+        }
+        
+        /* Hide scrollbars to prevent screenshot tools */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Disable outline on focus */
+        *:focus {
+            outline: none !important;
+        }
+        
+        /* Prevent zoom */
+        body {
+            zoom: 1;
+            -moz-transform: scale(1);
+            -moz-transform-origin: 0 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4" oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
+    
+    <!-- Developer Tools Warning Overlay -->
+    <div id="devToolsWarning" class="dev-tools-warning">
+        <div>
+            <h2>Access Restricted</h2>
+            <p>Developer tools are not allowed on this page.</p>
+            <p>Please close developer tools to continue viewing.</p>
+        </div>
+    </div>
+    
+    <!-- Protected Content -->
+    <div id="protectedContent" class="protected-content">
+        <div class="cv-container p-8">
+            <!-- Header with Photo -->
+            <div class="flex items-start gap-6 mb-6">
+                <!-- Photo Section -->
+                <div class="flex-shrink-0">
+                    <!-- <div class="photo-placeholder"> -->
+                        <img src="fahim.png" alt=""class="profile-photo" srcset="">
+                        <!-- <svg class="w-8 h-8 mb-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                        </svg> -->
+                        <!-- <div class="text-xs">Professional</div>
+                        <div class="text-xs">Photo</div> -->
+                    <!-- </div> -->
+                </div>
+                
+                <!-- Name and Contact Info -->
+                <div class="flex-1">
+                    <h1 class="text-2xl font-bold text-gray-900 mb-2">Muhammad Fahim</h1>
+                    <div class="text-sm text-gray-600 space-y-1">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                            </svg>
+                            <span>fahimfahrey@gmail.com</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                            </svg>
+                            <span>+8801721239738</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Mirpur 2, Dhaka 1216, Bangladesh</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">PROFILE</h2>
+                <p class="text-sm text-gray-700 text-justify leading-relaxed">
+                    Full Stack Engineer with over 3 years of experience in designing, developing, and optimizing high-performance 
+                    web applications. Expertise in Next.js, tRPC, SQL and NoSQL databases, Node.js, and modern CSS frameworks 
+                    like TailwindCSS. Proven ability to reduce development time and enhance team efficiency through collaboration 
+                    and clean, maintainable code. Passionate about leveraging cutting-edge technologies to solve complex challenges 
+                    and deliver exceptional user experiences.
+                </p>
+            </div>
+
+            <!-- Experience Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">EXPERIENCE</h2>
+                <div class="mb-4">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <div class="job-title text-gray-900">Ezydream Ltd/ Full Stack Engineer </div>
+                        </div>
+                        <div class="date-location text-right">2022 - 2025</div>
+                    </div>
+                    <ul class="list-disc list-inside space-y-1 ml-4">
+                        <li class="bullet-point text-gray-700">Developed scalable ERP and CRM systems using Next.js, tRPC, and TailwindCSS in a monorepo architecture, streamlining deployment and enhancing code reusability</li>
+                        <li class="bullet-point text-gray-700">Optimized frontend performance reducing page load time by 45% and improving SEO rankings for business management applications</li>
+                        <li class="bullet-point text-gray-700">Led implementation of responsive solutions using React and TailwindCSS, enhancing cross-browser compatibility across HRM and Finance modules</li>
+                        <li class="bullet-point text-gray-700">Collaborated with backend teams to design and integrate RESTful APIs, ensuring seamless data flow between frontend and backend systems</li>
+                        <li class="bullet-point text-gray-700">Implemented modern UI/UX patterns and component libraries, improving user engagement by 40% across enterprise software solutions</li>
+                        <li class="bullet-point text-gray-700">Participated in agile development practices, code reviews, and sprint planning to maintain high-quality standards for client deliverables</li>
+                        <li class="bullet-point text-gray-700">Contributed to the development of comprehensive business solutions serving startups to enterprises with custom software requirements</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Projects Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">PROJECTS</h2>
+                <div class="space-y-3">
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">AI Content Generator Tool:</div>
+                        <p class="text-sm text-gray-700">Developed AI-driven text and image generation features using Next.js, TailwindCSS, Prisma, Cloudflare, and OpenAI API. Implemented advanced content creation capabilities with modern web technologies and cloud integration.</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Advanced Admin Panel:</div>
+                        <p class="text-sm text-gray-700">Developed a feature-rich, responsive admin panel using Next.js, TailwindCSS, and Ant Design, enabling seamless data management and improving administrative workflows for end users with intuitive interface design.</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Real-time Ride Sharing Platform (Sohojatra):</div>
+                        <p class="text-sm text-gray-700">Built a modern web application with React and TypeScript, utilizing Vite as the build tool. Created a location-based sharing platform for rickshaws, incorporating real-time features and interactive map functionality.</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Appointment Booking Software:</div>
+                        <p class="text-sm text-gray-700">Engineered a dynamic appointment booking platform using React and Node.js, successfully handling 2,000+ daily bookings with robust scheduling and notification systems.</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">E-Commerce Backend:</div>
+                        <p class="text-sm text-gray-700">Developed a scalable e-commerce backend with Nest.js and MongoDB, supporting seamless order processing, inventory management, and payment integration for high-volume transactions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">EDUCATION</h2>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">University of South Asia</div>
+                            <div class="date-location">Sept 2023 - May 2027</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">BS in Computer Science</div>
+                        <ul class="list-disc list-inside space-y-1 ml-4 text-sm text-gray-700">
+                            <li>Currently pursuing bachelor's degree in Computer Science</li>
+                            <li>Key Coursework: Algorithms, Software Engineering, and Computational Theory</li>
+                            <li>Engaged in advanced programming projects and software development practices</li>
+                            <li>Active participation in coding competitions and technical workshops</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">TECHNOLOGIES</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <div class="skill-category text-gray-900">Languages</div>
+                        <div class="skill-list text-gray-700">• JavaScript, TypeScript, Python</div>
+                        
+                        <div class="skill-category text-gray-900">Frameworks and Environments</div>
+                        <div class="skill-list text-gray-700">• React.js, Next.js, Nest.js, Node.js, Express.js, Jest, Cypress</div>
+                        
+                        <div class="skill-category text-gray-900">Databases</div>
+                        <div class="skill-list text-gray-700">• MySQL, PostgreSQL, MongoDB</div>
+                    </div>
+                    <div>
+                        <div class="skill-category text-gray-900">Others</div>
+                        <div class="skill-list text-gray-700">• tRPC, Drizzle, Git, Postman, Jira, ClickUp, Trello</div>
+                        
+                        <div class="skill-category text-gray-900">Development Tools</div>
+                        <div class="skill-list text-gray-700">• VS Code, Cursor, TailwindCSS, Prisma, Cloudflare</div>
+                        
+                        <div class="skill-category text-gray-900">Specializations</div>
+                        <div class="skill-list text-gray-700">• Frontend Performance Optimization<br>• API Integration & Design<br>• Modern Web Architecture</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Skills Section -->
+            <div class="mb-4">
+                <h2 class="section-title text-gray-900">CORE COMPETENCIES</h2>
+                <div class="space-y-3">
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Frontend Development</div>
+                        <div class="text-sm text-gray-700">Expert in React.js, Next.js, and modern CSS frameworks with focus on performance optimization and responsive design.</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Full Stack Architecture</div>
+                        <div class="text-sm text-gray-700">Experienced in designing scalable applications with modern tech stacks, API integration, and database management.</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Team Collaboration</div>
+                        <div class="text-sm text-gray-700">Proven ability to work in agile environments, conduct code reviews, and mentor junior developers while maintaining high code quality standards.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Comprehensive Protection Script
+        (function() {
+            'use strict';
+            
+            // Disable right-click context menu
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable text selection
+            document.addEventListener('selectstart', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable drag and drop
+            document.addEventListener('dragstart', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+S, Ctrl+A, Ctrl+P, Ctrl+C, Ctrl+V
+            document.addEventListener('keydown', function(e) {
+                // F12 or Ctrl+Shift+I or Ctrl+Shift+J (Developer Tools)
+                if (e.keyCode === 123 || 
+                    (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) ||
+                    // Ctrl+U (View Source)
+                    (e.ctrlKey && e.keyCode === 85) ||
+                    // Ctrl+S (Save)
+                    (e.ctrlKey && e.keyCode === 83) ||
+                    // Ctrl+A (Select All)
+                    (e.ctrlKey && e.keyCode === 65) ||
+                    // Ctrl+P (Print)
+                    (e.ctrlKey && e.keyCode === 80) ||
+                    // Ctrl+C (Copy)
+                    (e.ctrlKey && e.keyCode === 67) ||
+                    // Ctrl+V (Paste)
+                    (e.ctrlKey && e.keyCode === 86) ||
+                    // Ctrl+X (Cut)
+                    (e.ctrlKey && e.keyCode === 88) ||
+                    // Ctrl+Z (Undo)
+                    (e.ctrlKey && e.keyCode === 90) ||
+                    // F5 (Refresh)
+                    e.keyCode === 116) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            
+            // Detect developer tools
+            let devtools = {
+                open: false,
+                orientation: null
+            };
+            
+            const threshold = 160;
+            
+            setInterval(function() {
+                if (window.outerHeight - window.innerHeight > threshold || 
+                    window.outerWidth - window.innerWidth > threshold) {
+                    if (!devtools.open) {
+                        devtools.open = true;
+                        document.getElementById('devToolsWarning').style.display = 'flex';
+                        document.getElementById('protectedContent').classList.add('blurred');
+                    }
+                } else {
+                    if (devtools.open) {
+                        devtools.open = false;
+                        document.getElementById('devToolsWarning').style.display = 'none';
+                        document.getElementById('protectedContent').classList.remove('blurred');
+                    }
+                }
+            }, 500);
+            
+            // Disable print
+            window.addEventListener('beforeprint', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable Ctrl+P specifically
+            window.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.keyCode === 80) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            
+            // Clear clipboard
+            document.addEventListener('copy', function(e) {
+                e.clipboardData.setData('text/plain', '');
+                e.preventDefault();
+            });
+            
+            // Disable image saving
+            document.addEventListener('dragstart', function(e) {
+                if (e.target.tagName === 'IMG') {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable text selection with mouse
+            document.onselectstart = function() {
+                return false;
+            };
+            
+            document.onmousedown = function() {
+                return false;
+            };
+            
+            // Disable zoom
+            document.addEventListener('wheel', function(e) {
+                if (e.ctrlKey) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable pinch zoom on mobile
+            document.addEventListener('touchstart', function(e) {
+                if (e.touches.length > 1) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable double tap zoom
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function(e) {
+                let now = (new Date()).getTime();
+                if (now - lastTouchEnd <= 300) {
+                    e.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, false);
+            
+            // Blur content when window loses focus (screenshot protection)
+            window.addEventListener('blur', function() {
+                document.getElementById('protectedContent').style.filter = 'blur(10px)';
+            });
+            
+            window.addEventListener('focus', function() {
+                document.getElementById('protectedContent').style.filter = 'none';
+            });
+            
+            // Disable console access
+            Object.defineProperty(window, 'console', {
+                value: {},
+                writable: false,
+                configurable: false
+            });
+            
+            // Clear console periodically
+            setInterval(function() {
+                console.clear();
+            }, 1000);
+            
+        })();
+        
+        // Additional protection - disable common screenshot tools
+        document.addEventListener('keydown', function(e) {
+            // Windows: Alt+PrintScreen, PrintScreen
+            if (e.keyCode === 44 || (e.altKey && e.keyCode === 44)) {
+                e.preventDefault();
+                return false;
+            }
+            // Mac: Cmd+Shift+3, Cmd+Shift+4, Cmd+Shift+5
+            if (e.metaKey && e.shiftKey && (e.keyCode === 51 || e.keyCode === 52 || e.keyCode === 53)) {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+    </script>
+</body>
+</html>

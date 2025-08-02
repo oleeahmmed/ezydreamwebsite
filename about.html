@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ezydream - Business Management Software Solutions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script>
+      tailwind.config = {
+          theme: {
+              extend: {
+                  colors: {
+                      primary: {
+                          50: '#faf5ff',
+                          100: '#f3e8ff',
+                          200: '#e9d5ff',
+                          300: '#d8b4fe',
+                          400: '#c084fc',
+                          500: '#a855f7',
+                          600: '#9333ea',
+                          700: '#7c3aed',
+                          800: '#6b21a8',
+                          900: '#581c87',
+                      },
+                      accent: {
+                          500: '#673ab7',
+                          600: '#5e35b1',
+                      }
+                  },
+                  fontFamily: {
+                      'sans': ['Inter', 'system-ui', 'sans-serif'],
+                  },
+                  animation: {
+                      'fade-in-up': 'fadeInUp 0.6s ease-out',
+                      'fade-in-down': 'fadeInDown 0.6s ease-out',
+                      'scale-in': 'scaleIn 0.5s ease-out',
+                      'slide-in-left': 'slideInLeft 0.6s ease-out',
+                      'slide-in-right': 'slideInRight 0.6s ease-out',
+                      'bounce-gentle': 'bounceGentle 2s infinite',
+                      'float': 'float 3s ease-in-out infinite',
+                      'glow': 'glow 2s ease-in-out infinite alternate',
+                      'pulse-slow': 'pulse 3s ease-in-out infinite',
+                      'slide-up': 'slideUp 0.3s ease-out',
+                      'slide-down': 'slideDown 0.3s ease-out',
+                      'ripple': 'ripple 0.6s linear forwards', /* Added ripple animation */
+                      'border-pulse': 'borderPulse 2s infinite alternate', /* Added border pulse for cards */
+                  },
+                  keyframes: {
+                      fadeInUp: {
+                          '0%': { opacity: '0', transform: 'translateY(30px)' },
+                          '100%': { opacity: '1', transform: 'translateY(0)' }
+                      },
+                      fadeInDown: {
+                          '0%': { opacity: '0', transform: 'translateY(-30px)' },
+                          '100%': { opacity: '1', transform: 'translateY(0)' }
+                      },
+                      scaleIn: {
+                          '0%': { opacity: '0', transform: 'scale(0.9)' },
+                          '100%': { opacity: '1', transform: 'scale(1)' }
+                      },
+                      slideInLeft: {
+                          '0%': { opacity: '0', transform: 'translateX(-30px)' },
+                          '100%': { opacity: '1', transform: 'translateX(0)' }
+                      },
+                      slideInRight: {
+                          '0%': { opacity: '0', transform: 'translateX(30px)' },
+                          '100%': { opacity: '1', transform: 'translateX(0)' }
+                      },
+                      bounceGentle: {
+                          '0%, 100%': { transform: 'translateY(0)' },
+                          '50%': { transform: 'translateY(-10px)' }
+                      },
+                      float: {
+                          '0%, 100%': { transform: 'translateY(0px)' },
+                          '50%': { transform: 'translateY(-20px)' }
+                      },
+                      glow: {
+                          '0%': { boxShadow: '0 0 20px rgba(168, 85, 247, 0.4)' },
+                          '100%': { boxShadow: '0 0 30px rgba(168, 85, 247, 0.6)' }
+                      },
+                      slideUp: {
+                          '0%': { transform: 'translateY(10px)', opacity: '0' },
+                          '100%': { transform: 'translateY(0)', opacity: '1' }
+                      },
+                      slideDown: {
+                          '0%': { transform: 'translateY(0)', opacity: '1' },
+                          '100%': { transform: 'translateY(10px)', opacity: '0' }
+                      },
+                      /* Keyframes for ripple effect */
+                      ripple: {
+                          '0%': { transform: 'scale(0)', opacity: '1' },
+                          '100%': 'transform: scale(2.5), opacity: 0'
+                      },
+                      /* Keyframes for border pulse effect */
+                      borderPulse: {
+                          '0%': { boxShadow: '0 0 0px rgba(103, 58, 183, 0.4)' },
+                          '50%': { boxShadow: '0 0 15px rgba(103, 58, 183, 0.7)' },
+                          '100%': { boxShadow: '0 0 0px rgba(103, 58, 183, 0.4)' }
+                      }
+                  }
+              }
+          }
+      }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+      /* Custom scroll animations */
+      .scroll-nav {
+          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .scroll-nav.scrolled {
+          background: rgba(255, 255, 255, 0.95);
+          backdrop-filter: blur(20px);
+          border: 1px solid rgba(229, 231, 235, 0.3);
+          border-radius: 16px;
+          margin: 12px auto;
+          max-width: 1200px;
+          box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+          transform: translateY(0);
+      }
+      
+      .scroll-nav.scrolled .nav-content {
+          padding: 12px 24px;
+      }
+      
+      /* Smooth reveal animations */
+      .reveal {
+          opacity: 0;
+          transform: translateY(50px);
+          transition: all 0.6s ease-out;
+      }
+      
+      .reveal.revealed {
+          opacity: 1;
+          transform: translateY(0);
+      }
+      
+      /* Gradient text animation */
+      .gradient-text {
+          background: linear-gradient(-45deg, #673ab7, #9333ea, #a855f7, #c084fc);
+          background-size: 400% 400%;
+          animation: gradientShift 4s ease infinite;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+      }
+      
+      @keyframes gradientShift {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+      }
+      
+      /* Floating elements */
+      .floating-element {
+          animation: float 6s ease-in-out infinite;
+      }
+      
+      .floating-element:nth-child(2) {
+          animation-delay: -2s;
+      }
+      
+      .floating-element:nth-child(3) {
+          animation-delay: -4s;
+      }
+      
+      /* Interactive hover effects */
+      .interactive-card {
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .interactive-card:hover {
+          transform: translateY(-8px) scale(1.02);
+          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      }
+      
+      /* Glowing button effect */
+      .glow-button {
+          position: relative;
+          overflow: hidden;
+      }
+      
+      .glow-button::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+          transition: left 0.5s;
+      }
+      
+      .glow-button:hover::before {
+          left: 100%;
+      }
+      
+      /* Typing animation */
+      .typing-animation {
+          border-right: 2px solid #673ab7;
+          animation: blink 1s infinite;
+      }
+      
+      @keyframes blink {
+          0%, 50% { border-color: #673ab7; }
+          51%, 100% { border-color: transparent; }
+      }
+
+      /* Multi-button FAB System */
+      .fab-container {
+          position: fixed;
+          bottom: 30px;
+          right: 30px;
+          z-index: 1000;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 12px;
+      }
+
+      .fab-main {
+          width: 60px;
+          height: 60px;
+          background: linear-gradient(135deg, #673ab7, #9333ea);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 8px 25px rgba(103, 58, 183, 0.4);
+          cursor: pointer;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          animation: pulse-slow 3s ease-in-out infinite;
+      }
+
+      .fab-main:hover {
+          transform: scale(1.1) translateY(-2px);
+          box-shadow: 0 12px 35px rgba(103, 58, 183, 0.6);
+      }
+
+      .fab-sub {
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(20px) scale(0.8);
+      }
+
+      .fab-container.active .fab-sub {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0) scale(1);
+      }
+
+      .fab-sub:nth-child(1) { transition-delay: 0.1s; }
+      .fab-sub:nth-child(2) { transition-delay: 0.15s; }
+      .fab-sub:nth-child(3) { transition-delay: 0.2s; }
+
+      .fab-whatsapp {
+          background: #25D366;
+      }
+
+      .fab-phone {
+          background: #007BFF;
+      }
+
+      .fab-email {
+          background: #EA4335;
+      }
+
+      .fab-sub:hover {
+          transform: scale(1.1) translateY(-2px);
+          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      }
+
+      .fab-tooltip {
+          position: absolute;
+          right: 60px;
+          top: 50%;
+          transform: translateY(-50%);
+          background: rgba(0, 0, 0, 0.8);
+          color: white;
+          padding: 8px 12px;
+          border-radius: 6px;
+          font-size: 14px;
+          white-space: nowrap;
+          opacity: 0;
+          visibility: hidden;
+          transition: all 0.3s ease;
+          pointer-events: none;
+      }
+
+      .fab-sub:hover .fab-tooltip,
+      .fab-main:hover .fab-tooltip {
+          opacity: 1;
+          visibility: visible;
+          right: 65px;
+      }
+
+      .fab-tooltip::after {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 100%;
+          transform: translateY(-50%);
+          border: 5px solid transparent;
+          border-left-color: rgba(0, 0, 0, 0.8);
+      }
+
+      /* Portfolio improvements */
+      .portfolio-card {
+          background: white;
+          border-radius: 16px;
+          padding: 24px;
+          border: 1px solid #e5e7eb;
+          transition: all 0.3s ease;
+          position: relative;
+          overflow: hidden;
+      }
+
+      .portfolio-card:hover {
+          transform: translateY(-8px);
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+          border-color: #d1d5db;
+      }
+
+      .portfolio-category {
+          display: inline-flex;
+          align-items: center;
+          padding: 6px 12px;
+          border-radius: 20px;
+          font-size: 12px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          margin-bottom: 16px;
+      }
+
+      .category-erp { background: #dbeafe; color: #1e40af; }
+      .category-hrm { background: #dcfce7; color: #166534; }
+      .category-finance { background: #fef3c7; color: #92400e; }
+      .category-crm { background: #ede9fe; color: #6b21a8; }
+      .category-ecommerce { background: #fee2e2; color: #991b1b; }
+      .category-custom { background: #ddd6fe; color: #5b21b6; }
+
+      .portfolio-metrics {
+          display: flex;
+          justify-content: space-between;
+          margin-top: 16px;
+          padding-top: 16px;
+          border-top: 1px solid #f3f4f6;
+      }
+
+      .portfolio-metric {
+          display: flex;
+          align-items: center;
+          font-size: 14px;
+          color: #6b7280;
+      }
+
+      .portfolio-metric i {
+          margin-right: 6px;
+          width: 16px;
+          height: 16px;
+      }
+
+      /* Customer logos section */
+      .customer-logo {
+          height: 60px;
+          width: auto;
+          max-width: 120px;
+          object-fit: contain;
+          filter: grayscale(100%);
+          opacity: 0.6;
+          transition: all 0.3s ease;
+      }
+
+      .customer-logo:hover {
+          filter: grayscale(0%);
+          opacity: 1;
+          transform: scale(1.05);
+      }
+
+      .logo-scroll {
+          animation: scroll 30s linear infinite;
+      }
+
+      @keyframes scroll {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+      }
+
+      /* Timeline styles */
+      .timeline-item {
+          position: relative;
+          padding-left: 40px;
+          margin-bottom: 32px;
+      }
+
+      .timeline-item::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 8px;
+          width: 16px;
+          height: 16px;
+          background: linear-gradient(135deg, #673ab7, #9333ea);
+          border-radius: 50%;
+          box-shadow: 0 0 0 4px rgba(103, 58, 183, 0.2);
+      }
+
+      .timeline-item::after {
+          content: '';
+          position: absolute;
+          left: 7px;
+          top: 24px;
+          width: 2px;
+          height: calc(100% + 8px);
+          background: linear-gradient(to bottom, #673ab7, transparent);
+      }
+
+      .timeline-item:last-child::after {
+          display: none;
+      }
+
+      /* About section specific styles */
+      .about-stat {
+          text-align: center;
+          padding: 24px;
+          background: white;
+          border-radius: 16px;
+          border: 1px solid #e5e7eb;
+          transition: all 0.3s ease;
+      }
+
+      .about-stat:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+          border-color: #673ab7;
+      }
+
+      .founder-quote {
+          position: relative;
+          background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+          border-left: 4px solid #673ab7;
+          padding: 32px;
+          border-radius: 16px;
+          margin: 32px 0;
+      }
+
+      .founder-quote::before {
+          content: '"';
+          position: absolute;
+          top: -10px;
+          left: 20px;
+          font-size: 60px;
+          color: #673ab7;
+          font-family: serif;
+          opacity: 0.3;
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+          width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+          background: #f1f1f1;
+      }
+
+      ::-webkit-scrollbar-thumb {
+          background: linear-gradient(135deg, #673ab7, #9333ea);
+          border-radius: 4px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+          background: linear-gradient(135deg, #5e35b1, #7c3aed);
+      }
+
+      /* Leadership Card Enhancements */
+      .leadership-card {
+          position: relative;
+          overflow: hidden;
+          border: 1px solid #e5e7eb; /* Base border */
+          transition: all 0.3s ease;
+      }
+
+      .leadership-card:hover {
+          border-color: transparent; /* Hide base border on hover to show animated border */
+          animation: borderPulse 2s infinite alternate; /* Border glow/pulse */
+      }
+
+      /* Corner Bracket Reveal */
+      .leadership-card::before,
+      .leadership-card::after {
+          content: '';
+          position: absolute;
+          width: 20px;
+          height: 20px;
+          border-color: #a855f7; /* Accent color for brackets */
+          border-style: solid;
+          opacity: 0;
+          transition: all 0.3s ease-out;
+      }
+
+      .leadership-card::before {
+          top: 0;
+          left: 0;
+          border-width: 2px 0 0 2px;
+          transform: translate(-10px, -10px);
+      }
+
+      .leadership-card::after {
+          bottom: 0;
+          right: 0;
+          border-width: 0 2px 2px 0;
+          transform: translate(10px, 10px);
+      }
+
+      .leadership-card:hover::before {
+          opacity: 1;
+          transform: translate(0, 0);
+      }
+
+      .leadership-card:hover::after {
+          opacity: 1;
+          transform: translate(0, 0);
+      }
+
+      /* Ripple Effect */
+      .ripple-effect {
+          position: absolute;
+          border-radius: 50%;
+          background-color: rgba(168, 85, 247, 0.4); /* Primary color with transparency */
+          transform: scale(0);
+          animation: ripple 0.6s linear forwards;
+          pointer-events: none; /* Ensure clicks pass through */
+      }
+
+      /* Logo specific styles */
+      .logo-container {
+          transition: all 0.3s ease-in-out;
+          display: flex;
+          align-items: center;
+      }
+
+      .logo-container img {
+          transition: all 0.3s ease-in-out;
+      }
+
+      .logo-container.initial-size img {
+          width: 150px; /* Large size initially */
+          height: auto;
+      }
+
+      .logo-container.scrolled-size img {
+          width: 80px; /* Smaller size on scroll */
+          height: auto;
+      }
+  </style>
+
+  <style>
+    .mouse-trail-element {
+    position: fixed;
+    pointer-events: none;
+    background-color: rgba(168, 85, 247, 0.6); /* Primary color with transparency */
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0);
+    animation: fadeAndScale 0.8s forwards;
+    z-index: 9999; /* Ensure it's on top */
+}
+
+@keyframes fadeAndScale {
+    0% {
+        opacity: 1;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.2);
+    }
+}
+  </style>
+  <script>
+    document.addEventListener('mousemove', function(e) {
+    // Create a new element for the trail
+    const trailElement = document.createElement('div');
+    trailElement.classList.add('mouse-trail-element');
+    document.body.appendChild(trailElement);
+
+    // Set its position
+    trailElement.style.left = `${e.clientX - 5}px`; /* Adjust -5 for centering */
+    trailElement.style.top = `${e.clientY - 5}px`;   /* Adjust -5 for centering */
+
+    // Set a random size for variety
+    const size = Math.random() * 10 + 5; // Between 5px and 15px
+    trailElement.style.width = `${size}px`;
+    trailElement.style.height = `${size}px`;
+
+    // Remove the element after its animation finishes
+    trailElement.addEventListener('animationend', () => {
+        trailElement.remove();
+    });
+});
+  </script>
+</head>
+<body class="bg-white font-sans overflow-x-hidden">
+  <!-- Multi-button FAB System -->
+  <div class="fab-container" id="fabContainer">
+      <div class="fab-sub fab-whatsapp" onclick="openWhatsApp()">
+          <i data-lucide="message-circle" class="w-5 h-5 text-white"></i>
+          <div class="fab-tooltip">WhatsApp Chat</div>
+      </div>
+      <div class="fab-sub fab-phone" onclick="makeCall()">
+          <i data-lucide="phone" class="w-5 h-5 text-white"></i>
+          <div class="fab-tooltip">Call Us</div>
+      </div>
+      <div class="fab-sub fab-email" onclick="sendEmail()">
+          <i data-lucide="mail" class="w-5 h-5 text-white"></i>
+          <div class="fab-tooltip">Send Email</div>
+      </div>
+      <div class="fab-main" onclick="toggleFab()">
+          <i data-lucide="message-square" class="w-6 h-6 text-white" id="fabIcon"></i>
+          <div class="fab-tooltip">Contact Us</div>
+      </div>
+  </div>
+
+   <nav class="scroll-nav fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="nav-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div id="logo-area" class="logo-container initial-size flex-shrink-0 flex items-center">
+                       <img src="https://ezydream.com/assets/logo/logo.jpeg" alt="Ezydream Logo" class="h-auto" id="main-logo">
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-gray-600 hover:text-accent-600 transition-all duration-300 font-medium hover:scale-105">Home</a>
+                        <a href="solution.html" class="text-gray-600 hover:text-accent-600 transition-all duration-300 font-medium hover:scale-105">Solutions</a>
+                        <a href="about.html" class="text-gray-600 hover:text-accent-600 transition-all duration-300 font-medium hover:scale-105">About</a>
+                        <a href="project.html" class="text-gray-600 hover:text-accent-600 transition-all duration-300 font-medium hover:scale-105">Projects</a>
+                        <a href="clients.html" class="text-accent-600 font-semibold transition-all duration-300 font-medium hover:scale-105">Clients</a>
+                        <a href="faq.html" class="text-gray-600 hover:text-accent-600 transition-all duration-300 font-medium hover:scale-105">FAQ</a>
+                        <a href="contactus.html" class="text-gray-600 hover:text-accent-600 transition-all duration-300 font-medium hover:scale-105">Contact</a>
+                        <a href="t&c.html" class="text-gray-600 hover:text-accent-600 transition-all duration-300 font-medium hover:scale-105">Terms & Conditions</a>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-4 flex items-center md:ml-6 space-x-3">
+                        <a href="#" class="glow-button bg-gradient-to-r from-accent-500 to-primary-600 text-white px-6 py-3 rounded-xl hover:from-accent-600 hover:to-primary-700 transition-all duration-300 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                            Get Started
+                        </a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-600 hover:text-gray-900 transition-colors">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden border-t border-gray-100 bg-white/95 backdrop-blur-lg rounded-b-2xl mx-4 shadow-lg">
+            <div class="px-6 pt-4 pb-6 space-y-3">
+                <a href="index.html" class="block text-gray-600 hover:text-gray-900 font-medium py-2 transition-colors">Home</a>
+                <a href="solution.html" class="block text-gray-600 hover:text-gray-900 font-medium py-2 transition-colors">Solutions</a>
+                <a href="about.html" class="block text-gray-600 hover:text-gray-900 font-medium py-2 transition-colors">About</a>
+                <a href="project.html" class="block text-gray-600 hover:text-gray-900 font-medium py-2 transition-colors">Projects</a>
+                <a href="clients.html" class="block text-gray-600 hover:text-gray-900 font-medium py-2 transition-colors">Clients</a>
+                <a href="faq.html" class="block text-gray-600 hover:text-gray-900 font-medium py-2 transition-colors">FAQ</a>
+                <a href="contactus.html" class="block text-accent-600 font-semibold py-2 transition-colors">Contact</a>
+                <a href="t&c.html" class="block text-gray-600 hover:text-gray-900 font-medium py-2 transition-colors">Terms & Conditions</a>
+                <div class="pt-4 border-t border-gray-100 space-y-3">
+                    <a href="#" class="block bg-gradient-to-r from-accent-500 to-primary-600 text-white px-4 py-3 rounded-xl text-center font-medium shadow-lg">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+<!-- About Us Section - Updated Our Story with 2-column grid -->
+<section id="about" class="bg-gradient-to-br from-gray-50 to-white py-16 lg:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+          <div class="inline-block px-4 py-2 bg-purple-50 rounded-full text-sm font-medium text-purple-700 mb-4 border border-purple-200">
+              Our Journey
+          </div>
+          <h2 class="reveal text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Our Story</h2>
+      </div>
+
+      <!-- Our Story - 2 Column Grid -->
+      <div class="reveal mb-16">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <!-- Left Column - Text Content -->
+              <div class="space-y-6">
+                  <p class="text-lg text-gray-700 leading-relaxed">
+                      Founded in 2015, EZYDREAM began with a simple mission: to make powerful software solutions accessible to businesses of all sizes. Our founders, a group of passionate technologists, recognized that many organizations struggled with outdated systems that hindered their growth.
+                  </p>
+                  <p class="text-lg text-gray-700 leading-relaxed">
+                      What started as a small team of five developers has now grown into a global company with offices in San Francisco, New York, and London. Throughout our journey, we've remained committed to our core values of innovation, quality, and client satisfaction.
+                  </p>
+                  <p class="text-lg text-gray-700 leading-relaxed">
+                      Today, EZYDREAM serves clients across various industries, from startups to Fortune 500 companies. Our diverse portfolio includes ERP systems, HR management solutions, e-commerce platforms, and custom software tailored to specific business needs.
+                  </p>
+
+                  <!-- Founder Quote -->
+                  <div class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-6 border-l-4 border-accent-500 mt-8">
+                      <p class="text-lg text-gray-800 leading-relaxed mb-4 italic">
+                          "We founded EZYDREAM with the belief that technology should empower businesses, not complicate them. Our mission is to create software that solves real problems and drives meaningful growth for our clients."
+                      </p>
+                      <div class="flex items-center">
+                          <div class="w-12 h-12 bg-gradient-to-br from-accent-500 to-primary-600 rounded-full flex items-center justify-center mr-3 shadow-lg">
+                              <span class="text-white font-bold text-sm">SF</span>
+                          </div>
+                          <div>
+                              <h4 class="font-bold text-gray-900">Shaikh Ferdous</h4>
+                              <p class="text-gray-600 text-sm">Founder & Chairman</p>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- Right Column - Image with Stats Overlay -->
+              <div class="relative">
+                  <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                      <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Team collaboration at Ezydream" class="w-full h-[500px] object-cover">
+                      
+                      <!-- Stats Overlay Cards -->
+                      <div class="absolute top-6 right-6 space-y-4">
+                          <div class="bg-white/95 backdrop-blur-sm rounded-xl p-4 shadow-lg border border-gray-100">
+                              <div class="flex items-center">
+                                  <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center mr-3">
+                                      <i data-lucide="check-circle" class="w-4 h-4 text-white"></i>
+                                  </div>
+                                  <div>
+                                      <p class="text-sm font-medium text-gray-900">Founded</p>
+                                      <p class="text-lg font-bold text-gray-900">2015</p>
+                                  </div>
+                              </div>
+                          </div>
+                          
+                          <div class="bg-white/95 backdrop-blur-sm rounded-xl p-4 shadow-lg border border-gray-100">
+                              <div class="flex items-center">
+                                  <div class="w-8 h-8 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center mr-3">
+                                      <i data-lucide="users" class="w-4 h-4 text-white"></i>
+                                  </div>
+                                  <div>
+                                      <p class="text-sm font-medium text-gray-900">Team Size</p>
+                                      <p class="text-lg font-bold text-gray-900">50+ Professionals</p>
+                                  </div>
+                              </div>
+                          </div>
+                          
+                          <div class="bg-white/95 backdrop-blur-sm rounded-xl p-4 shadow-lg border border-gray-100">
+                              <div class="flex items-center">
+                                  <div class="w-8 h-8 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center mr-3">
+                                      <i data-lucide="globe" class="w-4 h-4 text-white"></i>
+                                  </div>
+                                  <div>
+                                      <p class="text-sm font-medium text-gray-900">Global Presence</p>
+                                      <p class="text-lg font-bold text-gray-900">3 Offices Worldwide</p>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+      <!-- Growth Timeline -->
+      <div class="reveal">
+          <div class="max-w-4xl mx-auto">
+              <h3 class="text-2xl font-bold text-gray-900 mb-12 text-center">Our Growth Timeline</h3>
+              <div class="space-y-8">
+                  <div class="timeline-item">
+                      <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
+                          <div class="flex items-center justify-between mb-4">
+                              <h4 class="text-xl font-bold text-gray-900">2015: Foundation</h4>
+                              <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">Start</span>
+                          </div>
+                          <p class="text-gray-700 leading-relaxed">EZYDREAM was founded with a team of 5 developers focused on custom web applications.</p>
+                      </div>
+                  </div>
+                  
+                  <div class="timeline-item">
+                      <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
+                          <div class="flex items-center justify-between mb-4">
+                              <h4 class="text-xl font-bold text-gray-900">2017: First Major Client</h4>
+                              <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Growth</span>
+                          </div>
+                          <p class="text-gray-700 leading-relaxed">Secured our first enterprise client and expanded the team to 15 members.</p>
+                      </div>
+                  </div>
+                  
+                  <div class="timeline-item">
+                      <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
+                          <div class="flex items-center justify-between mb-4">
+                              <h4 class="text-xl font-bold text-gray-900">2019: International Expansion</h4>
+                              <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">Global</span>
+                          </div>
+                          <p class="text-gray-700 leading-relaxed">Opened our first international office in London and launched our ERP solution.</p>
+                      </div>
+                  </div>
+                  
+                  <div class="timeline-item">
+                      <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
+                          <div class="flex items-center justify-between mb-4">
+                              <h4 class="text-xl font-bold text-gray-900">2021: Product Portfolio Expansion</h4>
+                              <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm font-medium">Innovation</span>
+                          </div>
+                          <p class="text-gray-700 leading-relaxed">Introduced our HR Management and E-commerce solutions to the market.</p>
+                      </div>
+                  </div>
+                  
+                  <div class="timeline-item">
+                      <div class="bg-gradient-to-br from-accent-50 to-primary-50 rounded-2xl p-6 shadow-lg border-2 border-accent-200 hover:shadow-xl transition-all duration-300">
+                          <div class="flex items-center justify-between mb-4">
+                              <h4 class="text-xl font-bold text-gray-900">2024: Present Day</h4>
+                              <span class="px-3 py-1 bg-gradient-to-r from-accent-500 to-primary-600 text-white rounded-full text-sm font-medium">Current</span>
+                          </div>
+                          <p class="text-gray-700 leading-relaxed">Now a team of 50+ professionals serving clients globally with innovative software solutions.</p>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</section>
+
+
+  <!-- Mission, Vision & Values Section -->
+  <section class="bg-white py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+              <h2 class="reveal text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Our Mission, Vision & Values</h2>
+              <p class="reveal text-xl text-gray-600 max-w-3xl mx-auto">The core principles that guide everything we do at Ezydream</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+              <!-- Mission -->
+              <div class="reveal interactive-card bg-gradient-to-br from-blue-50 to-blue-100 rounded-3xl p-8 border border-blue-200">
+                  <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                      <i data-lucide="target" class="w-8 h-8 text-white"></i>
+                  </div>
+                  <h3 class="text-2xl font-bold text-gray-900 mb-4">Our Mission</h3>
+                  <p class="text-gray-700 leading-relaxed">
+                      To empower businesses worldwide with innovative, scalable, and user-friendly software solutions that drive growth, efficiency, and success in the digital age.
+                  </p>
+              </div>
+
+              <!-- Vision -->
+              <div class="reveal interactive-card bg-gradient-to-br from-purple-50 to-purple-100 rounded-3xl p-8 border border-purple-200">
+                  <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                      <i data-lucide="eye" class="w-8 h-8 text-white"></i>
+                  </div>
+                  <h3 class="text-2xl font-bold text-gray-900 mb-4">Our Vision</h3>
+                  <p class="text-gray-700 leading-relaxed">
+                      To be the global leader in business management software, transforming how companies operate and helping them achieve unprecedented levels of efficiency and growth.
+                  </p>
+              </div>
+
+              <!-- Values -->
+              <div class="reveal interactive-card bg-gradient-to-br from-green-50 to-green-100 rounded-3xl p-8 border border-green-200">
+                  <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                      <i data-lucide="heart" class="w-8 h-8 text-white"></i>
+                  </div>
+                  <h3 class="text-2xl font-bold text-gray-900 mb-4">Our Values</h3>
+                  <p class="text-gray-700 leading-relaxed">
+                      Innovation, integrity, excellence, and customer-centricity. We believe in building lasting relationships through quality solutions and exceptional service.
+                  </p>
+              </div>
+          </div>
+
+          <!-- Core Values Grid -->
+          <div class="reveal">
+              <h3 class="text-2xl font-bold text-gray-900 mb-8 text-center">Our Core Values</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <div class="text-center p-6 bg-gray-50 rounded-2xl hover:bg-gray-100 transition-all duration-300">
+                      <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                          <i data-lucide="lightbulb" class="w-6 h-6 text-white"></i>
+                      </div>
+                      <h4 class="font-bold text-gray-900 mb-2">Innovation</h4>
+                      <p class="text-gray-600 text-sm">Constantly pushing boundaries to deliver cutting-edge solutions</p>
+                  </div>
+                  
+                  <div class="text-center p-6 bg-gray-50 rounded-2xl hover:bg-gray-100 transition-all duration-300">
+                      <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                          <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+                      </div>
+                      <h4 class="font-bold text-gray-900 mb-2">Integrity</h4>
+                      <p class="text-gray-600 text-sm">Building trust through transparency and ethical practices</p>
+                  </div>
+                  
+                  <div class="text-center p-6 bg-gray-50 rounded-2xl hover:bg-gray-100 transition-all duration-300">
+                      <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                          <i data-lucide="award" class="w-6 h-6 text-white"></i>
+                      </div>
+                      <h4 class="font-bold text-gray-900 mb-2">Excellence</h4>
+                      <p class="text-gray-600 text-sm">Delivering superior quality in everything we create</p>
+                  </div>
+                  
+                  <div class="text-center p-6 bg-gray-50 rounded-2xl hover:bg-gray-100 transition-all duration-300">
+                      <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                          <i data-lucide="users" class="w-6 h-6 text-white"></i>
+                      </div>
+                      <h4 class="font-bold text-gray-900 mb-2">Customer Focus</h4>
+                      <p class="text-gray-600 text-sm">Putting our clients' success at the heart of everything we do</p>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+
+      <!-- Leadership Team Section -->
+  <section class="bg-gradient-to-br from-gray-50 to-purple-50 py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+              <h2 class="reveal text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Meet Our Leadership Team</h2>
+              <p class="reveal text-xl text-gray-600 max-w-3xl mx-auto">The visionary leaders driving Ezydream's mission to transform business software</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-8">
+              <!-- Shaikh Ferdous - Chairman -->
+              <div class="reveal interactive-card leadership-card bg-white rounded-3xl p-8 shadow-lg">
+                  <div class="text-center">
+                      <div class="w-24 h-24 bg-gradient-to-br from-accent-500 to-primary-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                          <span class="text-white font-bold text-2xl">SF</span>
+                      </div>
+                      <h3 class="text-xl font-bold text-gray-900 mb-2">Shaikh Ferdous</h3>
+                      <p class="text-accent-600 font-medium mb-4">Chairman</p>
+                      <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                          As Chairman, Shaikh Ferdous provides strategic direction and oversight, ensuring Ezydream's vision aligns with market needs and technological advancements.
+                      </p>
+                      <div class="flex justify-center space-x-3">
+                              <button class="bg-gradient-to-r from-accent-500 to-primary-600 text-white px-6 py-3 rounded-full font-medium hover:from-accent-600 hover:to-primary-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <a href="">View Details</a>
+          </button>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- Hasan Molla - Managing Director -->
+              <div class="reveal interactive-card leadership-card bg-white rounded-3xl p-8 shadow-lg">
+                  <div class="text-center">
+                      <div class="w-24 h-24 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                          <span class="text-white font-bold text-2xl">HM</span>
+                      </div>
+                      <h3 class="text-xl font-bold text-gray-900 mb-2">Hasan Molla</h3>
+                      <p class="text-blue-600 font-medium mb-4">Managing Director</p>
+                      <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                          Hasan Molla leads the day-to-day operations and execution of Ezydream's strategic goals, driving efficiency and growth across all departments.
+                      </p>
+                      <div class="flex justify-center space-x-3">
+                                       <button class="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-3 rounded-full font-medium hover:from-blue-600 hover:to-blue-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <a href="">View Details</a>
+          </button>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- Olee Ahmmed - Director -->
+              <div class="reveal interactive-card leadership-card bg-white rounded-3xl p-8 shadow-lg">
+                  <div class="text-center">
+                      <div class="w-24 h-24 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                          <span class="text-white font-bold text-2xl">OA</span>
+                      </div>
+                      <h3 class="text-xl font-bold text-gray-900 mb-2">Olee Ahmmed</h3>
+                      <p class="text-green-600 font-medium mb-4">Director</p>
+                      <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                          Olee Ahmmed contributes significantly to our product development and innovation, bringing fresh perspectives and technical expertise to the team.
+                      </p>
+                      <div class="flex justify-center space-x-3">
+                                       <button class="bg-gradient-to-r from-green-500 to-green-600 text-white px-6 py-3 rounded-full font-medium hover:from-green-600 hover:to-green-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <a href="">View Details</a>
+          </button>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- Muhammad Mahmudul Hoq - Accounts & Tax Consultant -->
+              <div class="reveal interactive-card leadership-card bg-white rounded-3xl p-8 shadow-lg">
+                  <div class="text-center">
+                      <div class="w-24 h-24 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                          <span class="text-white font-bold text-2xl">MMH</span>
+                      </div>
+                      <h3 class="text-xl font-bold text-gray-900 mb-2">Muhammad Mahmudul Hoq Fca</h3>
+                      <p class="text-purple-600 font-medium mb-4">Accounts & Tax Consultant</p>
+                      <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                          Expert in financial advisory and tax planning, ensuring robust fiscal strategies and compliance for Ezydream and its clients.
+                      </p>
+                      <div class="flex justify-center space-x-3">
+                                        <button class="bg-gradient-to-r from-purple-500 to-purple-600 text-white px-6 py-3 rounded-full font-medium hover:from-purple-600 hover:to-purple-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <a href="cv/muhammad-mahmudul-hoq-cv.html">View Details</a>
+          </button>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+          <!-- Join Our Team CTA -->
+          <div class="reveal mt-16 text-center">
+              <div class="bg-gradient-to-br from-accent-500 to-primary-600 rounded-3xl p-8 text-white">
+                  <h3 class="text-2xl font-bold mb-4">Join Our Growing Team</h3>
+                  <p class="text-lg mb-6 opacity-90">We're always looking for talented individuals who share our passion for innovation and excellence.</p>
+                  <a href="#" class="inline-flex items-center px-6 py-3 bg-white text-accent-600 rounded-xl font-semibold hover:bg-gray-50 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg">
+                      <i data-lucide="briefcase" class="w-5 h-5 mr-2"></i>
+                      View Open Positions
+                  </a>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- Creative Developer Area Section -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-blue-50 via-green-50 to-teal-50 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <div class="text-center mb-16">
+              <h2 class="reveal text-4xl font-bold text-gray-900 mb-4">Our Creative Developer Team</h2>
+              <p class="reveal text-xl text-gray-600">The brilliant minds crafting our innovative software solutions</p>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+
+                          <div class="reveal interactive-card leadership-card bg-white rounded-3xl p-8 shadow-lg">
+                  <div class="text-center">
+                      <div class="w-24 h-24 bg-gradient-to-br from-red-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                          <span class="text-white font-bold text-2xl">AF</span>
+                      </div>
+                      <h3 class="text-xl font-bold text-gray-900 mb-2">MD. ARIFUL HOQUE 
+ </h3>
+                      <p class="text-orange-600 font-medium mb-4">Erp Specialist & Server Engneer </p>
+                      <p class="text-gray-600 text-sm leading-relaxed mb-6">
+MD. ARIFUL HOQUE  is an experienced ERP Specialist & Server Engineer, passionate about crafting engaging and responsive user interfaces.                      </p>
+                      <div class="flex justify-center space-x-3">
+                                      <button class="bg-gradient-to-r from-red-500 to-orange-500 text-white px-6 py-3 rounded-full font-medium hover:from-red-600 hover:to-orange-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <a href="cv/md-ariful-hoque-protected-cv.html">View Details</a>
+          </button>
+                      </div>
+                  </div>
+              </div>
+              <!-- Rijwan - Frontend Developer -->
+              <div class="reveal interactive-card leadership-card bg-white rounded-3xl p-8 shadow-lg">
+                  <div class="text-center">
+                      <div class="w-24 h-24 bg-gradient-to-br from-red-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                          <span class="text-white font-bold text-2xl">AF</span>
+                      </div>
+                      <h3 class="text-xl font-bold text-gray-900 mb-2">Kazi Atik Foysal </h3>
+                      <p class="text-orange-600 font-medium mb-4">Frontend Developer</p>
+                      <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                          Crafting engaging and responsive user interfaces with a keen eye for detail and performance.
+                      </p>
+                      <div class="flex justify-center space-x-3">
+                                      <button class="bg-gradient-to-r from-red-500 to-orange-500 text-white px-6 py-3 rounded-full font-medium hover:from-red-600 hover:to-orange-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <a href="cv/atik-foisal.html">View Details</a>
+          </button>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- Fahim Full Stack-->
+              <div class="reveal interactive-card leadership-card bg-white rounded-3xl p-8 shadow-lg">
+                  <div class="text-center">
+                      <div class="w-24 h-24 bg-gradient-to-br from-pink-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                          <span class="text-white font-bold text-2xl">MF</span>
+                      </div>
+                      <h3 class="text-xl font-bold text-gray-900 mb-2">Muhammad Fahim</h3>
+                      <p class="text-purple-600 font-medium mb-4">Full Stack Developer (Finance & Accounting) </p>
+                      <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                          Designing intuitive and visually appealing user experiences that enhance usability and satisfaction.
+                      </p>
+                      <div class="flex justify-center space-x-3">
+                                               <button class="bg-gradient-to-r from-pink-500 to-purple-500 text-white px-6 py-3 rounded-full font-medium hover:from-pink-600 hover:to-purple-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <a href="cv/fahim-protected-cv.html">View Details</a>
+          </button>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- Rabbi -->
+              <div class="reveal interactive-card leadership-card bg-white rounded-3xl p-8 shadow-lg">
+                  <div class="text-center">
+                      <div class="w-24 h-24 bg-gradient-to-br from-teal-500 to-green-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                          <span class="text-white font-bold text-2xl">JH</span>
+                      </div>
+                      <h3 class="text-xl font-bold text-gray-900 mb-2">Jahidul Hasan</h3>
+                      <p class="text-green-600 font-medium mb-4">Server Engneer </p>
+                      <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                          Building scalable and efficient backend systems, ensuring robust performance and data integrity.
+                      </p>
+                      <div class="flex justify-center space-x-3">
+
+                                 <button class="bg-gradient-to-r from-teal-500 to-green-500 text-white px-6 py-3 rounded-full font-medium hover:from-teal-600 hover:to-green-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <a href="cv/jahidul-server-engineer-cv.html">View Details</a>
+          </button>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- Fahim - Python Developer -->
+              <div class="reveal interactive-card leadership-card bg-white rounded-3xl p-8 shadow-lg">
+                  <div class="text-center">
+                      <div class="w-24 h-24 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                          <span class="text-white font-bold text-2xl">BH</span>
+                      </div>
+                      <h3 class="text-xl font-bold text-gray-900 mb-2">Hujaifa Bashar</h3>
+                      <p class="text-cyan-600 font-medium mb-4">Software Engneer (Hrm & Payroll)</p>
+                      <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                          Developing powerful and intelligent solutions, specializing in data processing and automation.
+                      </p>
+                      <div class="flex justify-center space-x-3">
+                          
+                                 <button class="bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-6 py-3 rounded-full font-medium hover:from-blue-600 hover:to-cyan-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <a href="cv/hojaifa-hrm-specialist-cv.html">View Details</a>
+          </button>
+                      </div>
+                  </div>
+              </div>
+
+         
+              <div class="reveal interactive-card leadership-card bg-white rounded-3xl p-8 shadow-lg">
+                  <div class="text-center">
+                      <div class="w-24 h-24 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                          <span class="text-white font-bold text-2xl">Sa</span>
+                      </div>
+                      <h3 class="text-xl font-bold text-gray-900 mb-2">Sabiha Ohi</h3>
+                      <p class="text-purple-600 font-medium mb-4">WEB Developer (Nodejs)</p>
+                      <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                          Building dynamic web applications and robust server-side logic to power our platforms.
+                      </p>
+                      <div class="flex justify-center space-x-3">
+                 <button class="bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-6 py-3 rounded-full font-medium hover:from-indigo-600 hover:to-purple-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <a href="cv/sabiha-web-developer-cv.html">View Details</a>
+          </button>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="reveal interactive-card leadership-card bg-white rounded-3xl p-8 shadow-lg">
+                  <div class="text-center">
+                      <div class="w-24 h-24 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                          <span class="text-white font-bold text-2xl">SH</span>
+                      </div>
+                      <h3 class="text-xl font-bold text-gray-900 mb-2">Sabbir Hossain</h3>
+                      <p class="text-orange-600 font-medium mb-4">Graphics Designer</p>
+                      <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                          Creating visually stunning graphics and brand identities that communicate effectively and inspire.
+                      </p>
+                      <div class="flex justify-center space-x-3">
+                 <button class="bg-gradient-to-r from-yellow-500 to-orange-500 text-white px-6 py-3 rounded-full font-medium hover:from-yellow-600 hover:to-orange-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <a href="cv/shabbir-graphics-designer-cv.html">View Details</a>
+          </button>
+                      </div>
+                  </div>
+              </div>
+
+
+                              <div class="reveal interactive-card leadership-card bg-white rounded-3xl p-8 shadow-lg">
+                  <div class="text-center">
+                      <div class="w-24 h-24 bg-gradient-to-br from-rose-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                          <span class="text-white font-bold text-2xl">AZ</span>
+                      </div>
+                      <h3 class="text-xl font-bold text-gray-900 mb-2">Abia Zabran</h3>
+                      <p class="text-pink-600 font-medium mb-4">UI/UX Designer</p>
+                      <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                          Designing intuitive user experiences and beautiful interfaces that delight users and drive engagement.
+                      </p>
+                      <div class="flex justify-center space-x-3">
+                 <button class="bg-gradient-to-r from-rose-500 to-pink-500 text-white px-6 py-3 rounded-full font-medium hover:from-rose-600 hover:to-pink-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <a href="cv/abia-uiux-designer-cv.html">View Details</a>
+          </button>
+                      </div>
+                  </div>
+              </div>
+
+
+                              <div class="reveal interactive-card leadership-card bg-white rounded-3xl p-8 shadow-lg">
+                  <div class="text-center">
+                      <div class="w-24 h-24 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                          <span class="text-white font-bold text-2xl">KH</span>
+                      </div>
+                      <h3 class="text-xl font-bold text-gray-900 mb-2">Kazi Humira Haque</h3>
+                      <p class="text-teal-600 font-medium mb-4">Support Officer (Digital Media)</p>
+                      <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                          Providing exceptional customer support and managing digital media communications with expertise.
+                      </p>
+                      <div class="flex justify-center space-x-3">
+                 <button class="bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-6 py-3 rounded-full font-medium hover:from-emerald-600 hover:to-teal-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <a href="cv/humira-support-officer-cv.html">View Details</a>
+          </button>
+                      </div>
+                  </div>
+              </div>
+
+                              <div class="reveal interactive-card leadership-card bg-white rounded-3xl p-8 shadow-lg">
+                  <div class="text-center">
+                      <div class="w-24 h-24 bg-gradient-to-br from-violet-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                          <span class="text-white font-bold text-2xl">RH</span>
+                      </div>
+                      <h3 class="text-xl font-bold text-gray-900 mb-2">Rakib Hasan Rafi</h3>
+                      <p class="text-violet-600 font-medium mb-4">Web Research Expert (Automation)</p>
+                      <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                          Specializing in web research and automation solutions to streamline business processes.
+                      </p>
+                      <div class="flex justify-center space-x-3">
+                 <button class="bg-gradient-to-r from-violet-500 to-purple-500 text-white px-6 py-3 rounded-full font-medium hover:from-violet-600 hover:to-purple-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <a href="cv/rakib-web-ai-researcher-cv.html">View Details</a>
+          </button>
+                      </div>
+                  </div>
+              </div>
+
+                              <div class="reveal interactive-card leadership-card bg-white rounded-3xl p-8 shadow-lg">
+                  <div class="text-center">
+                      <div class="w-24 h-24 bg-gradient-to-br from-slate-500 to-gray-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                          <span class="text-white font-bold text-2xl">RH</span>
+                      </div>
+                      <h3 class="text-xl font-bold text-gray-900 mb-2">Rakibul Hasan</h3>
+                      <p class="text-gray-600 font-medium mb-4">Software Quality Tester</p>
+                      <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                          Ensuring the highest quality of our software solutions through meticulous testing and robust quality assurance practices.
+                      </p>
+                      <div class="flex justify-center space-x-3">
+                 <button class="bg-gradient-to-r from-slate-500 to-gray-600 text-white px-6 py-3 rounded-full font-medium hover:from-slate-600 hover:to-gray-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <a href="cv/rakibul-qa-tester-cv.html">View Details</a>
+          </button>
+                      </div>
+                  </div>
+              </div>
+
+          </div>
+      </div>
+  </section>
+
+<style>
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+.animate-blob { animation: blob 7s infinite; }
+.animation-delay-2000 { animation-delay: 2s; }
+.animation-delay-4000 { animation-delay: 4s; }
+</style>
+
+  <!-- Footer -->
+<footer class="bg-gradient-to-br from-gray-950 via-purple-950 to-indigo-950 text-white relative overflow-hidden">
+  <!-- Subtle background pattern for eye-catchy effect -->
+  <div class="absolute inset-0 opacity-20">
+      <div class="absolute top-0 left-0 w-full h-full">
+          <div class="grid grid-cols-12 gap-2 h-full opacity-30">
+              <div class="bg-gradient-to-b from-purple-700 to-transparent"></div>
+              <div class="bg-gradient-to-b from-blue-700 to-transparent"></div>
+              <div class="bg-gradient-to-b from-purple-700 to-transparent"></div>
+              <div class="bg-gradient-to-b from-blue-700 to-transparent"></div>
+              <div class="bg-gradient-to-b from-purple-700 to-transparent"></div>
+              <div class="bg-gradient-to-b from-blue-700 to-transparent"></div>
+              <div class="bg-gradient-to-b from-purple-700 to-transparent"></div>
+              <div class="bg-gradient-to-b from-blue-700 to-transparent"></div>
+              <div class="bg-gradient-to-b from-purple-700 to-transparent"></div>
+              <div class="bg-gradient-to-b from-blue-700 to-transparent"></div>
+              <div class="bg-gradient-to-b from-purple-700 to-transparent"></div>
+              <div class="bg-gradient-to-b from-blue-700 to-transparent"></div>
+          </div>
+      </div>
+  </div>
+  
+  <div class="relative">
+      <!-- Main Footer Content -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div class="grid grid-cols-1 lg:grid-cols-4 gap-12">
+              <!-- Company Info -->
+              <div class="lg:col-span-2">
+                  <div class="flex items-center mb-8">
+                      <div class="w-12 h-12 bg-gradient-to-br from-accent-500 to-primary-600 rounded-2xl flex items-center justify-center shadow-lg mr-4">
+                          <i data-lucide="layers" class="h-7 w-7 text-white"></i>
+                      </div>
+                      <div>
+                          <span class="text-2xl font-bold gradient-text">Ezydream</span>
+                          <p class="text-purple-300 text-sm">Business Management Solutions</p>
+                      </div>
+                  </div>
+                  <p class="text-gray-300 mb-8 max-w-md leading-relaxed text-lg">
+                      Empowering businesses worldwide with comprehensive software solutions that drive efficiency, reduce costs, and accelerate growth.
+                  </p>
+                  
+                  <!-- Contact Info Cards -->
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                      <!-- Location Card -->
+                      <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-300">
+                          <div class="flex items-start space-x-3">
+                              <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                                  <i data-lucide="map-pin" class="w-5 h-5 text-white"></i>
+                              </div>
+                              <div>
+                                  <h4 class="font-semibold text-white mb-1">Our Location</h4>
+                                  <p class="text-gray-300 text-sm leading-relaxed">
+                                      FIZ Tower, (Ground Floor)<br>
+                                      Plot#12, Road#01, Section#7<br>
+                                      Mirpur I/A, Dhaka-1216
+                                  </p>
+                              </div>
+                          </div>
+                      </div>
+                      
+                      <!-- Contact Card -->
+                      <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-300">
+                          <div class="flex items-start space-x-3">
+                              <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                                  <i data-lucide="phone" class="w-5 h-5 text-white"></i>
+                              </div>
+                              <div>
+                                  <h4 class="font-semibold text-white mb-1">Phone</h4>
+                                  <p class="text-gray-300 text-sm">
+                                      <a href="tel:+8801711757385" class="hover:text-green-400 transition-colors">+ (880) 1711757385</a><br>
+                                      <a href="tel:+8801953664967" class="hover:text-green-400 transition-colors">+ (880) 1953664967</a>
+                                  </p>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+                  
+                  <!-- Email Info -->
+                  <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-300 mb-8">
+                      <div class="flex items-start space-x-3">
+                          <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                              <i data-lucide="mail" class="w-5 h-5 text-white"></i>
+                          </div>
+                          <div>
+                              <h4 class="font-semibold text-white mb-1">Email</h4>
+                              <p class="text-gray-300 text-sm">
+                                  <a href="mailto:info@ezydream.com" class="hover:text-blue-400 transition-colors">info@ezydream.com</a><br>
+                                  <a href="mailto:support@ezydream.com" class="hover:text-blue-400 transition-colors">support@ezydream.com</a>
+                              </p>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              
+              <!-- Quick Links -->
+              <div>
+                  <h3 class="text-xl font-bold text-white mb-6">Solutions</h3>
+                  <ul class="space-y-4">
+                      <li><a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center group">
+                          <i data-lucide="chevron-right" class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform"></i>
+                          ERP Systems
+                      </a></li>
+                      <li><a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center group">
+                          <i data-lucide="chevron-right" class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform"></i>
+                          HRM Solutions
+                      </a></li>
+                      <li><a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center group">
+                          <i data-lucide="chevron-right" class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform"></i>
+                          Finance Management
+                      </a></li>
+                      <li><a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center group">
+                          <i data-lucide="chevron-right" class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform"></i>
+                          CRM Systems
+                      </a></li>
+                      <li><a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center group">
+                          <i data-lucide="chevron-right" class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform"></i>
+                          Custom Development
+                      </a></li>
+                  </ul>
+              </div>
+              
+              <!-- Support & Social -->
+              <div>
+                  <h3 class="text-xl font-bold text-white mb-6">Connect With Us</h3>
+                  
+                  <!-- Social Media -->
+                  <div class="mb-8">
+                      <p class="text-gray-300 mb-4">Follow us on social media</p>
+                      <div class="flex space-x-4">
+                          <a href="#" class="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl flex items-center justify-center hover:from-blue-500 hover:to-blue-600 transition-all duration-300 transform hover:scale-110 hover:-translate-y-1 shadow-lg">
+                              <i data-lucide="facebook" class="w-5 h-5 text-white"></i>
+                          </a>
+                          <a href="#" class="w-12 h-12 bg-gradient-to-br from-sky-500 to-sky-600 rounded-xl flex items-center justify-center hover:from-sky-400 hover:to-sky-500 transition-all duration-300 transform hover:scale-110 hover:-translate-y-1 shadow-lg">
+                              <i data-lucide="twitter" class="w-5 h-5 text-white"></i>
+                          </a>
+                          <a href="#" class="w-12 h-12 bg-gradient-to-br from-blue-700 to-blue-800 rounded-xl flex items-center justify-center hover:from-blue-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-110 hover:-translate-y-1 shadow-lg">
+                              <i data-lucide="linkedin" class="w-5 h-5 text-white"></i>
+                          </a>
+                          <a href="#" class="w-12 h-12 bg-gradient-to-br from-pink-500 to-rose-600 rounded-xl flex items-center justify-center hover:from-pink-400 hover:to-rose-500 transition-all duration-300 transform hover:scale-110 hover:-translate-y-1 shadow-lg">
+                              <i data-lucide="instagram" class="w-5 h-5 text-white"></i>
+                          </a>
+                          <a href="#" class="w-12 h-12 bg-gradient-to-br from-red-600 to-red-700 rounded-xl flex items-center justify-center hover:from-red-500 hover:to-red-600 transition-all duration-300 transform hover:scale-110 hover:-translate-y-1 shadow-lg">
+                              <i data-lucide="youtube" class="w-5 h-5 text-white"></i>
+                          </a>
+                          <a href="#" class="w-12 h-12 bg-gradient-to-br from-gray-700 to-gray-800 rounded-xl flex items-center justify-center hover:from-gray-600 hover:to-gray-700 transition-all duration-300 transform hover:scale-110 hover:-translate-y-1 shadow-lg">
+                              <i data-lucide="github" class="w-5 h-5 text-white"></i>
+                          </a>
+                      </div>
+                  </div>
+                  
+                  <!-- Support Links -->
+                  <div>
+                      <h4 class="font-semibold text-white mb-4">Support</h4>
+                      <ul class="space-y-3">
+                          <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-sm">Help Center</a></li>
+                          <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-sm">Documentation</a></li>
+                          <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-sm">Contact Support</a></li>
+                          <li><a href="#" class="text-gray-300 hover:text-white text-sm transition-colors">System Status</a></li>
+                      </ul>
+                  </div>
+              </div>
+          </div>
+      </div>
+      
+      <!-- Newsletter Section -->
+      <div class="border-t border-white/10">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+              <div class="flex flex-col md:flex-row items-center justify-between">
+                  <div class="mb-6 md:mb-0">
+                      <h3 class="text-xl font-bold text-white mb-2">Stay Updated</h3>
+                      <p class="text-gray-300">Get the latest news and updates about our software solutions</p>
+                  </div>
+                  <div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+                      <input type="email" placeholder="Enter your email" 
+                             class="px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent backdrop-blur-sm min-w-[300px]">
+                      <button class="bg-gradient-to-r from-purple-500 to-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:from-purple-600 hover:to-blue-700 transition-all duration-300 transform hover:-translate-y-1 shadow-lg">
+                          Subscribe
+                      </button>
+                  </div>
+              </div>
+          </div>
+      </div>
+      
+      <!-- Bottom Bar -->
+      <div class="border-t border-white/10 bg-black/20">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+              <div class="flex flex-col md:flex-row justify-between items-center">
+                  <p class="text-gray-400 text-sm mb-4 md:mb-0">
+                      &copy; 2024 Ezydream. All rights reserved. | Empowering businesses with smart software solutions.
+                  </p>
+                  <div class="flex flex-wrap gap-6">
+                      <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Privacy Policy</a>
+                      <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Terms of Service</a>
+                      <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Cookie Policy</a>
+                      <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Sitemap</a>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</footer>
+
+  <script>
+      // Initialize Lucide icons
+      lucide.createIcons();
+      
+      // Enhanced scroll navigation effect
+      const nav = document.querySelector('.scroll-nav');
+      const navContent = document.querySelector('.nav-content');
+      
+      let lastScrollY = window.scrollY;
+      let ticking = false;
+      
+      function updateNavigation() {
+          const scrollY = window.scrollY;
+          
+          if (scrollY > 50) {
+              nav.classList.add('scrolled');
+          } else {
+              nav.classList.remove('scrolled');
+          }
+          
+          lastScrollY = scrollY;
+          ticking = false;
+      }
+      
+      function requestTick() {
+          if (!ticking) {
+              requestAnimationFrame(updateNavigation);
+              ticking = true;
+          }
+      }
+      
+      window.addEventListener('scroll', requestTick);
+      
+      // Mobile menu toggle with animation
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      
+      mobileMenuButton.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+          // Add rotation animation to menu icon
+          const icon = mobileMenuButton.querySelector('i');
+          icon.style.transform = mobileMenu.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(90deg)';
+      });
+      
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', function (e) {
+              e.preventDefault();
+              const target = document.querySelector(this.getAttribute('href'));
+              if (target) {
+                  target.scrollIntoView({
+                      behavior: 'smooth',
+                      block: 'start'
+                  });
+                  // Close mobile menu if open
+                  mobileMenu.classList.add('hidden');
+                  const icon = mobileMenuButton.querySelector('i');
+                  icon.style.transform = 'rotate(0deg)';
+              }
+          });
+      });
+      
+      // Intersection Observer for reveal animations
+      const observerOptions = {
+          threshold: 0.1,
+          rootMargin: '0px 0px -50px 0px'
+      };
+      
+      const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                  entry.target.classList.add('revealed');
+              }
+          });
+      }, observerOptions);
+      
+      // Observe all elements with reveal class
+      document.querySelectorAll('.reveal').forEach(el => {
+          observer.observe(el);
+      });
+      
+      // Parallax effect for floating elements
+      window.addEventListener('scroll', () => {
+          const scrolled = window.pageYOffset;
+          const parallaxElements = document.querySelectorAll('.floating-element');
+          
+          parallaxElements.forEach((element, index) => {
+              const speed = 0.5 + (index * 0.1);
+              const yPos = -(scrolled * speed);
+              element.style.transform = `translateY(${yPos}px)`;
+          });
+      });
+      
+      // Add loading animation
+      window.addEventListener('load', () => {
+          document.body.classList.add('loaded');
+      });
+      
+      // Enhanced button interactions
+      document.querySelectorAll('.glow-button').forEach(button => {
+          button.addEventListener('mouseenter', () => {
+              button.style.transform = 'translateY(-2px) scale(1.05)';
+          });
+          
+          button.addEventListener('mouseleave', () => {
+              button.style.transform = 'translateY(0) scale(1)';
+          });
+      });
+      
+      // Typing animation for hero text
+      const typingElement = document.querySelector('.typing-animation');
+      if (typingElement) {
+          setTimeout(() => {
+              typingElement.classList.remove('typing-animation');
+          }, 3000);
+      }
+      
+      // Add stagger animation to feature cards
+      const featureCards = document.querySelectorAll('#solutions .interactive-card');
+      featureCards.forEach((card, index) => {
+          card.style.animationDelay = `${index * 0.1}s`;
+      });
+      
+      // Enhanced pricing card interactions
+      const pricingCards = document.querySelectorAll('#pricing .interactive-card');
+      pricingCards.forEach(card => {
+          card.addEventListener('mouseenter', () => {
+              card.style.transform = 'translateY(-10px) scale(1.02)';
+              card.style.boxShadow = '0 25px 50px rgba(0, 0, 0, 0.15)';
+          });
+          
+          card.addEventListener('mouseleave', () => {
+              if (!card.classList.contains('scale-105')) {
+                  card.style.transform = 'translateY(0) scale(1)';
+                  card.style.boxShadow = '';
+              }
+          });
+      });
+
+      // Portfolio filter functionality
+      const portfolioFilters = document.querySelectorAll('.portfolio-filter');
+      const portfolioItems = document.querySelectorAll('.portfolio-card');
+
+      portfolioFilters.forEach(filter => {
+          filter.addEventListener('click', () => {
+              // Remove active class from all filters
+              portfolioFilters.forEach(f => {
+                  f.classList.remove('active');
+                  f.classList.remove('bg-gradient-to-r', 'from-accent-500', 'to-primary-600', 'text-white');
+                  f.classList.add('bg-white', 'text-gray-700', 'border', 'border-gray-200');
+              });
+
+              // Add active class to clicked filter
+              filter.classList.add('active');
+              filter.classList.remove('bg-white', 'text-gray-700', 'border', 'border-gray-200');
+              filter.classList.add('bg-gradient-to-r', 'from-accent-500', 'to-primary-600', 'text-white');
+
+              const filterValue = filter.getAttribute('data-filter');
+
+              portfolioItems.forEach(item => {
+                  if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                      item.style.display = 'block';
+                      setTimeout(() => {
+                          item.style.opacity = '1';
+                          item.style.transform = 'translateY(0)';
+                      }, 100);
+                  } else {
+                      item.style.opacity = '0';
+                      item.style.transform = 'translateY(20px)';
+                      setTimeout(() => {
+                          item.style.display = 'none';
+                      }, 300);
+                  }
+              });
+          });
+      });
+
+      // Multi-button FAB functionality
+      let fabOpen = false;
+      const fabContainer = document.getElementById('fabContainer');
+      const fabIcon = document.getElementById('fabIcon');
+
+      function toggleFab() {
+          fabOpen = !fabOpen;
+          
+          if (fabOpen) {
+              fabContainer.classList.add('active');
+              fabIcon.setAttribute('data-lucide', 'x');
+          } else {
+              fabContainer.classList.remove('active');
+              fabIcon.setAttribute('data-lucide', 'message-square');
+          }
+          
+          // Reinitialize icons
+          lucide.createIcons();
+      }
+
+      function openWhatsApp() {
+          window.open('https://wa.me/+8801719100063?text=Hello! I\'m interested in Ezydream business software solutions.', '_blank');
+      }
+
+      function makeCall() {
+          window.open('tel:+8801719100063', '_self');
+      }
+
+      function sendEmail() {
+          window.open('mailto:info@ezydream.com?subject=Inquiry about Ezydream Solutions&body=Hello! I\'m interested in learning more about Ezydream business management software solutions.', '_self');
+      }
+
+      // Show/hide FAB based on scroll position
+      window.addEventListener('scroll', () => {
+          const fabContainer = document.querySelector('.fab-container');
+          if (window.scrollY > 300) {
+              fabContainer.style.opacity = '1';
+              fabContainer.style.visibility = 'visible';
+          } else {
+              fabContainer.style.opacity = '0';
+              fabContainer.style.visibility = 'hidden';
+          }
+      });
+
+      // Initialize FAB as hidden
+      document.addEventListener('DOMContentLoaded', () => {
+          const fabContainer = document.querySelector('.fab-container');
+          fabContainer.style.opacity = '0';
+          fabContainer.style.visibility = 'hidden';
+          fabContainer.style.transition = 'opacity 0.3s ease, visibility 0.3s ease';
+
+          // Add ripple effect to leadership cards
+          document.querySelectorAll('.leadership-card').forEach(card => {
+              card.addEventListener('click', function(e) {
+                  const ripple = document.createElement('span');
+                  ripple.classList.add('ripple-effect');
+                  
+                  const rect = this.getBoundingClientRect();
+                  const size = Math.max(rect.width, rect.height);
+                  const x = e.clientX - rect.left - (size / 2);
+                  const y = e.clientY - rect.top - (size / 2);
+
+                  ripple.style.width = ripple.style.height = `${size}px`;
+                  ripple.style.left = `${x}px`;
+                  ripple.style.top = `${y}px`;
+
+                  this.appendChild(ripple);
+
+                  ripple.addEventListener('animationend', () => {
+                      ripple.remove();
+                  });
+              });
+          });
+      });
+  </script>
+</body>
+</html>

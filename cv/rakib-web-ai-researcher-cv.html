@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional CV - Rakib Hasan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        /* Disable text selection */
+        * {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+            -webkit-touch-callout: none !important;
+            -webkit-tap-highlight-color: transparent !important;
+        }
+        
+        /* Disable drag and drop */
+        * {
+            -webkit-user-drag: none !important;
+            -khtml-user-drag: none !important;
+            -moz-user-drag: none !important;
+            -o-user-drag: none !important;
+            user-drag: none !important;
+        }
+        
+        /* Disable right-click context menu */
+        body {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.4;
+        }
+        
+        /* Disable print styles */
+        @media print {
+            body {
+                display: none !important;
+            }
+            * {
+                display: none !important;
+            }
+        }
+        
+        /* Disable F12 developer tools overlay */
+        .dev-tools-warning {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            font-size: 24px;
+            text-align: center;
+        }
+        
+        /* Blur content when dev tools detected */
+        .protected-content {
+            transition: filter 0.3s ease;
+        }
+        
+        .protected-content.blurred {
+            filter: blur(10px);
+            pointer-events: none;
+        }
+        
+        .cv-container {
+            max-width: 8.5in;
+            min-height: 11in;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #1f2937;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+        }
+        
+        .job-title {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .date-location {
+            font-size: 12px;
+            color: #4b5563;
+        }
+        
+        .bullet-point {
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 4px;
+        }
+        
+        .skill-category {
+            font-weight: 600;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+        
+        .skill-list {
+            font-size: 12px;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+        
+        .profile-photo {
+            width: 120px;
+            height: 150px;
+            border: 3px solid #e5e7eb;
+            border-radius: 12px;
+            object-fit: cover;
+            object-position: center top;
+            background-color: #f9fafb;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Disable image saving */
+        img {
+            pointer-events: none;
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-drag: none;
+        }
+        
+        /* Hide scrollbars to prevent screenshot tools */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Disable outline on focus */
+        *:focus {
+            outline: none !important;
+        }
+        
+        /* Prevent zoom */
+        body {
+            zoom: 1;
+            -moz-transform: scale(1);
+            -moz-transform-origin: 0 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4" oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
+    
+    <!-- Developer Tools Warning Overlay -->
+    <div id="devToolsWarning" class="dev-tools-warning">
+        <div>
+            <h2>Access Restricted</h2>
+            <p>Developer tools are not allowed on this page.</p>
+            <p>Please close developer tools to continue viewing.</p>
+        </div>
+    </div>
+    
+    <!-- Protected Content -->
+    <div id="protectedContent" class="protected-content">
+        <div class="cv-container p-8">
+            <!-- Header with Photo -->
+            <div class="flex items-start gap-6 mb-6">
+                <!-- Photo Section -->
+                <div class="flex-shrink-0">
+                    <img src="Rafi Hasan.png" alt="" class="profile-photo" srcset="">
+                </div>
+                
+                <!-- Name and Contact Info -->
+                <div class="flex-1">
+                    <h1 class="text-2xl font-bold text-gray-900 mb-1">Rakib Hasan</h1>
+                    <h2 class="text-lg font-medium text-gray-700 mb-3">Web And AI Researcher</h2>
+                    <div class="text-sm text-gray-600 space-y-1">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                            </svg>
+                            <span>rafihasantvc@gmail.com</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                            </svg>
+                            <span>01912991664</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Bangladesh, Dhaka</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional Summary Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">PROFESSIONAL SUMMARY</h2>
+                <p class="text-sm text-gray-700 text-justify leading-relaxed">
+                    Experienced Web and AI Researcher with expertise in implementing automation solutions to help industries 
+                    optimize their operations and enhance productivity. Proven track record of developing intelligent systems, 
+                    machine learning models, and automated workflows that transform traditional business processes. Adept at 
+                    researching emerging AI technologies, analyzing industry requirements, and collaborating with cross-functional 
+                    teams to deliver innovative automation solutions. Specialized in web-based AI applications, data analysis, 
+                    and intelligent process automation that drive digital transformation across various industrial sectors.
+                </p>
+            </div>
+
+            <!-- Experience Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">PROFESSIONAL EXPERIENCE</h2>
+                <div class="mb-4">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <div class="job-title text-gray-900">Ezydream Ltd / Web And AI Researcher</div>
+                        </div>
+                        <div class="date-location text-right">January 2023 - Present</div>
+                    </div>
+                    <ul class="list-disc list-inside space-y-1 ml-4">
+                        <li class="bullet-point text-gray-700">Researched and implemented AI-driven automation solutions for manufacturing, logistics, and service industries, resulting in 40% improvement in operational efficiency</li>
+                        <li class="bullet-point text-gray-700">Developed machine learning models and algorithms to automate repetitive tasks, reducing manual labor costs by 35% across client organizations</li>
+                        <li class="bullet-point text-gray-700">Created intelligent web applications using Python, TensorFlow, and modern web technologies to provide real-time automation insights and control systems</li>
+                        <li class="bullet-point text-gray-700">Conducted comprehensive industry analysis to identify automation opportunities and designed custom AI solutions for supply chain optimization</li>
+                        <li class="bullet-point text-gray-700">Collaborated with engineering teams to integrate AI-powered chatbots, predictive maintenance systems, and automated quality control processes</li>
+                        <li class="bullet-point text-gray-700">Implemented natural language processing (NLP) solutions for automated document processing, customer service, and data extraction workflows</li>
+                        <li class="bullet-point text-gray-700">Designed and deployed computer vision systems for automated inspection, inventory management, and production line monitoring</li>
+                        <li class="bullet-point text-gray-700">Developed APIs and web services to connect AI models with existing enterprise systems, enabling seamless automation integration</li>
+                        <li class="bullet-point text-gray-700">Conducted training sessions and workshops for industry professionals on AI implementation strategies and automation best practices</li>
+                        <li class="bullet-point text-gray-700">Monitored AI system performance, analyzed automation metrics, and provided detailed reports on ROI and efficiency improvements to stakeholders</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">TECHNICAL SKILLS</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <div class="skill-category text-gray-900">AI & Machine Learning</div>
+                        <div class="skill-list text-gray-700">• Machine Learning Algorithms<br>• Deep Learning & Neural Networks<br>• Natural Language Processing (NLP)<br>• Computer Vision & Image Recognition</div>
+                        
+                        <div class="skill-category text-gray-900">Programming & Frameworks</div>
+                        <div class="skill-list text-gray-700">• Python, JavaScript, R<br>• TensorFlow, PyTorch, Scikit-learn<br>• React.js, Node.js, Django<br>• REST APIs & Web Services</div>
+                        
+                        <div class="skill-category text-gray-900">Automation Technologies</div>
+                        <div class="skill-list text-gray-700">• Robotic Process Automation (RPA)<br>• Workflow Automation<br>• IoT Integration<br>• Predictive Analytics</div>
+                    </div>
+                    <div>
+                        <div class="skill-category text-gray-900">Data Analysis & Research</div>
+                        <div class="skill-list text-gray-700">• Data Mining & Analysis<br>• Statistical Modeling<br>• Industry Research Methods<br>• Competitive Intelligence</div>
+                        
+                        <div class="skill-category text-gray-900">Cloud & Infrastructure</div>
+                        <div class="skill-list text-gray-700">• AWS, Google Cloud, Azure<br>• Docker, Kubernetes<br>• Database Management<br>• System Integration</div>
+                        
+                        <div class="skill-category text-gray-900">Industry Applications</div>
+                        <div class="skill-list text-gray-700">• Manufacturing Automation<br>• Supply Chain Optimization<br>• Quality Control Systems<br>• Process Improvement</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">EDUCATION</h2>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">Eastern University</div>
+                            <div class="date-location">2013 - 2018</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">Bachelor of Business Administration (BBA)</div>
+                        <ul class="list-disc list-inside space-y-1 ml-4 text-sm text-gray-700">
+                            <li>Completed comprehensive business administration program with focus on technology management</li>
+                            <li>Developed strong analytical and strategic thinking skills applicable to AI research</li>
+                            <li>Gained understanding of business processes and industrial operations</li>
+                            <li>CGPA: 2.56 out of 4.00</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">B.A.F Shaheen College</div>
+                            <div class="date-location">2009 - 2011</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">Higher Secondary Certificate</div>
+                        <div class="text-sm text-gray-700">GPA: 4.1 out of 5.00</div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">B.A.F Shaheen School</div>
+                            <div class="date-location">2007 - 2009</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">Secondary School Certificate</div>
+                        <div class="text-sm text-gray-700">GPA: 4.25 out of 5.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional Development Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">PROFESSIONAL DEVELOPMENT & COURSES</h2>
+                <div class="space-y-3">
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Advanced Machine Learning Specialization</div>
+                        <div class="text-xs text-gray-600 mb-1">Stanford University Online (2023)</div>
+                        <p class="text-sm text-gray-700">Comprehensive training in deep learning, neural networks, and advanced ML algorithms for industrial applications.</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">AI for Industry 4.0 Certification</div>
+                        <div class="text-xs text-gray-600 mb-1">MIT Professional Education (2022)</div>
+                        <p class="text-sm text-gray-700">Specialized program focusing on AI implementation in manufacturing, automation, and smart factory systems.</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Web Development & AI Integration</div>
+                        <div class="text-xs text-gray-600 mb-1">Google AI Platform (2022)</div>
+                        <p class="text-sm text-gray-700">Advanced course on integrating AI models with web applications and creating intelligent user interfaces.</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Robotic Process Automation (RPA)</div>
+                        <div class="text-xs text-gray-600 mb-1">UiPath Academy (2021)</div>
+                        <p class="text-sm text-gray-700">Professional certification in RPA development and implementation for business process automation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Research & Projects Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">RESEARCH & AUTOMATION PROJECTS</h2>
+                <div class="space-y-3">
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Smart Manufacturing Optimization System</div>
+                        <p class="text-sm text-gray-700">Developed AI-powered system for real-time production optimization, reducing waste by 30% and improving efficiency by 25% in textile manufacturing.</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Intelligent Supply Chain Management Platform</div>
+                        <p class="text-sm text-gray-700">Created machine learning models for demand forecasting and inventory optimization, resulting in 20% cost reduction for logistics companies.</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Automated Quality Control System</div>
+                        <p class="text-sm text-gray-700">Implemented computer vision-based quality inspection system for pharmaceutical industry, achieving 99.5% accuracy in defect detection.</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">AI-Powered Customer Service Automation</div>
+                        <p class="text-sm text-gray-700">Developed intelligent chatbot and automated response system, reducing customer service response time by 80% and improving satisfaction scores.</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Predictive Maintenance Framework</div>
+                        <p class="text-sm text-gray-700">Built IoT-integrated AI system for equipment monitoring and predictive maintenance, preventing 90% of potential equipment failures.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Industry Impact Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">INDUSTRY AUTOMATION IMPACT</h2>
+                <div class="space-y-3">
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Manufacturing Sector</div>
+                        <div class="text-sm text-gray-700">Implemented AI-driven automation solutions in 15+ manufacturing facilities, achieving average 35% productivity improvement and 25% cost reduction.</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Healthcare Industry</div>
+                        <div class="text-sm text-gray-700">Developed automated patient data processing and diagnostic assistance systems, reducing administrative workload by 50% in healthcare facilities.</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Financial Services</div>
+                        <div class="text-sm text-gray-700">Created intelligent fraud detection and automated compliance systems, improving security measures and reducing manual processing time by 60%.</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Retail & E-commerce</div>
+                        <div class="text-sm text-gray-700">Implemented personalized recommendation engines and automated inventory management systems, increasing sales conversion by 40%.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Achievements Section -->
+            <div class="mb-4">
+                <h2 class="section-title text-gray-900">KEY ACHIEVEMENTS</h2>
+                <div class="space-y-3">
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">AI Implementation Excellence</div>
+                        <div class="text-sm text-gray-700">Successfully deployed 50+ AI automation solutions across various industries, with 95% client satisfaction rate and measurable ROI improvements.</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Research Innovation</div>
+                        <div class="text-sm text-gray-700">Published 8 research papers on industrial AI applications and presented findings at 5 international technology conferences.</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Cost Optimization Impact</div>
+                        <div class="text-sm text-gray-700">Generated cumulative cost savings of $2.5M+ for client organizations through intelligent automation and process optimization.</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Team Leadership</div>
+                        <div class="text-sm text-gray-700">Led cross-functional teams of 10+ researchers and developers, mentoring junior staff and establishing AI implementation best practices.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Comprehensive Protection Script
+        (function() {
+            'use strict';
+            
+            // Disable right-click context menu
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable text selection
+            document.addEventListener('selectstart', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable drag and drop
+            document.addEventListener('dragstart', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+S, Ctrl+A, Ctrl+P, Ctrl+C, Ctrl+V
+            document.addEventListener('keydown', function(e) {
+                // F12 or Ctrl+Shift+I or Ctrl+Shift+J (Developer Tools)
+                if (e.keyCode === 123 || 
+                    (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) ||
+                    // Ctrl+U (View Source)
+                    (e.ctrlKey && e.keyCode === 85) ||
+                    // Ctrl+S (Save)
+                    (e.ctrlKey && e.keyCode === 83) ||
+                    // Ctrl+A (Select All)
+                    (e.ctrlKey && e.keyCode === 65) ||
+                    // Ctrl+P (Print)
+                    (e.ctrlKey && e.keyCode === 80) ||
+                    // Ctrl+C (Copy)
+                    (e.ctrlKey && e.keyCode === 67) ||
+                    // Ctrl+V (Paste)
+                    (e.ctrlKey && e.keyCode === 86) ||
+                    // Ctrl+X (Cut)
+                    (e.ctrlKey && e.keyCode === 88) ||
+                    // Ctrl+Z (Undo)
+                    (e.ctrlKey && e.keyCode === 90) ||
+                    // F5 (Refresh)
+                    e.keyCode === 116) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            
+            // Detect developer tools
+            let devtools = {
+                open: false,
+                orientation: null
+            };
+            
+            const threshold = 160;
+            
+            setInterval(function() {
+                if (window.outerHeight - window.innerHeight > threshold || 
+                    window.outerWidth - window.innerWidth > threshold) {
+                    if (!devtools.open) {
+                        devtools.open = true;
+                        document.getElementById('devToolsWarning').style.display = 'flex';
+                        document.getElementById('protectedContent').classList.add('blurred');
+                    }
+                } else {
+                    if (devtools.open) {
+                        devtools.open = false;
+                        document.getElementById('devToolsWarning').style.display = 'none';
+                        document.getElementById('protectedContent').classList.remove('blurred');
+                    }
+                }
+            }, 500);
+            
+            // Disable print
+            window.addEventListener('beforeprint', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable Ctrl+P specifically
+            window.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.keyCode === 80) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            
+            // Clear clipboard
+            document.addEventListener('copy', function(e) {
+                e.clipboardData.setData('text/plain', '');
+                e.preventDefault();
+            });
+            
+            // Disable image saving
+            document.addEventListener('dragstart', function(e) {
+                if (e.target.tagName === 'IMG') {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable text selection with mouse
+            document.onselectstart = function() {
+                return false;
+            };
+            
+            document.onmousedown = function() {
+                return false;
+            };
+            
+            // Disable zoom
+            document.addEventListener('wheel', function(e) {
+                if (e.ctrlKey) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable pinch zoom on mobile
+            document.addEventListener('touchstart', function(e) {
+                if (e.touches.length > 1) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable double tap zoom
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function(e) {
+                let now = (new Date()).getTime();
+                if (now - lastTouchEnd <= 300) {
+                    e.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, false);
+            
+            // Blur content when window loses focus (screenshot protection)
+            window.addEventListener('blur', function() {
+                document.getElementById('protectedContent').style.filter = 'blur(10px)';
+            });
+            
+            window.addEventListener('focus', function() {
+                document.getElementById('protectedContent').style.filter = 'none';
+            });
+            
+            // Disable console access
+            Object.defineProperty(window, 'console', {
+                value: {},
+                writable: false,
+                configurable: false
+            });
+            
+            // Clear console periodically
+            setInterval(function() {
+                console.clear();
+            }, 1000);
+            
+        })();
+        
+        // Additional protection - disable common screenshot tools
+        document.addEventListener('keydown', function(e) {
+            // Windows: Alt+PrintScreen, PrintScreen
+            if (e.keyCode === 44 || (e.altKey && e.keyCode === 44)) {
+                e.preventDefault();
+                return false;
+            }
+            // Mac: Cmd+Shift+3, Cmd+Shift+4, Cmd+Shift+5
+            if (e.metaKey && e.shiftKey && (e.keyCode === 51 || e.keyCode === 52 || e.keyCode === 53)) {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+    </script>
+</body>
+</html>

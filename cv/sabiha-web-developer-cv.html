@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional CV - Sabiha Khair Ohi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        /* Disable text selection */
+        * {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+            -webkit-touch-callout: none !important;
+            -webkit-tap-highlight-color: transparent !important;
+        }
+        
+        /* Disable drag and drop */
+        * {
+            -webkit-user-drag: none !important;
+            -khtml-user-drag: none !important;
+            -moz-user-drag: none !important;
+            -o-user-drag: none !important;
+            user-drag: none !important;
+        }
+        
+        /* Disable right-click context menu */
+        body {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.4;
+        }
+        
+        /* Disable print styles */
+        @media print {
+            body {
+                display: none !important;
+            }
+            * {
+                display: none !important;
+            }
+        }
+        
+        /* Disable F12 developer tools overlay */
+        .dev-tools-warning {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            font-size: 24px;
+            text-align: center;
+        }
+        
+        /* Blur content when dev tools detected */
+        .protected-content {
+            transition: filter 0.3s ease;
+        }
+        
+        .protected-content.blurred {
+            filter: blur(10px);
+            pointer-events: none;
+        }
+        
+        .cv-container {
+            max-width: 8.5in;
+            min-height: 11in;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #1f2937;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+        }
+        
+        .job-title {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .date-location {
+            font-size: 12px;
+            color: #4b5563;
+        }
+        
+        .bullet-point {
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 4px;
+        }
+        
+        .skill-category {
+            font-weight: 600;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+        
+        .skill-list {
+            font-size: 12px;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+        
+        .photo-placeholder {
+            width: 120px;
+            height: 150px;
+            border: 2px dashed #d1d5db;
+            border-radius: 8px;
+            background-color: #f9fafb;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+            font-size: 12px;
+            text-align: center;
+        }
+        
+        /* Disable image saving */
+        img {
+            pointer-events: none;
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-drag: none;
+        }
+        
+        /* Hide scrollbars to prevent screenshot tools */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Disable outline on focus */
+        *:focus {
+            outline: none !important;
+        }
+        
+        /* Prevent zoom */
+        body {
+            zoom: 1;
+            -moz-transform: scale(1);
+            -moz-transform-origin: 0 0;
+        }
+                 .profile-photo {
+            width: 120px;
+            height: 150px;
+            border: 3px solid #e5e7eb;
+            border-radius: 12px;
+            object-fit: cover;
+            object-position: center top;
+            background-color: #f9fafb;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4" oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
+    
+    <!-- Developer Tools Warning Overlay -->
+    <div id="devToolsWarning" class="dev-tools-warning">
+        <div>
+            <h2>Access Restricted</h2>
+            <p>Developer tools are not allowed on this page.</p>
+            <p>Please close developer tools to continue viewing.</p>
+        </div>
+    </div>
+    
+    <!-- Protected Content -->
+    <div id="protectedContent" class="protected-content">
+        <div class="cv-container p-8">
+            <!-- Header with Photo -->
+            <div class="flex items-start gap-6 mb-6">
+                <!-- Photo Section -->
+                <div class="flex-shrink-0">
+                    <img src="sabiha-ohi.png" alt="" srcset="" class="profile-photo">
+        
+                </div>
+                
+                <!-- Name and Contact Info -->
+                <div class="flex-1">
+                    <h1 class="text-2xl font-bold text-gray-900 mb-2">Sabiha Khair Ohi</h1>
+                    <div class="text-sm text-gray-600 space-y-1">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                            </svg>
+                            <span>sabihakhair3123@gmail.com</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                            </svg>
+                            <span>+8801784480968</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Mirpur, Dhaka, Bangladesh</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">PROFILE</h2>
+                <p class="text-sm text-gray-700 text-justify leading-relaxed">
+                    Tech-savvy Web Developer with expertise in modern frontend technologies and interactive web applications. 
+                    Skilled in React.js, JavaScript, and various web frameworks with a strong focus on creating responsive, 
+                    user-friendly interfaces. Experienced in developing modular applications, interactive simulations, and 
+                    comprehensive web solutions. Proficient in troubleshooting, API integration, and collaborative development 
+                    processes. Passionate about leveraging cutting-edge technologies to deliver high-quality web experiences 
+                    and solve complex technical challenges.
+                </p>
+            </div>
+
+            <!-- Experience Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">PROFESSIONAL EXPERIENCE</h2>
+                <div class="mb-4">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <div class="job-title text-gray-900">Ezydream Ltd / Web Developer</div>
+                        </div>
+                        <div class="date-location text-right">January 2023 - Present</div>
+                    </div>
+                    <ul class="list-disc list-inside space-y-1 ml-4">
+                        <li class="bullet-point text-gray-700">Developed modern, performant, and maintainable web applications using React.js, JavaScript, and responsive design frameworks</li>
+                        <li class="bullet-point text-gray-700">Built interactive web applications and simulations using advanced JavaScript frameworks including PIXI.js, Create.js, and ZIM.js</li>
+                        <li class="bullet-point text-gray-700">Collaborated with cross-functional teams including product management, UI/UX designers, and backend developers to deliver comprehensive web solutions</li>
+                        <li class="bullet-point text-gray-700">Implemented responsive web designs using Tailwind CSS, Bootstrap, and Chakra UI ensuring optimal user experience across all devices</li>
+                        <li class="bullet-point text-gray-700">Integrated RESTful APIs and conducted thorough API testing using Postman to ensure seamless data flow and application functionality</li>
+                        <li class="bullet-point text-gray-700">Participated in quality assurance processes, identifying and resolving bugs to optimize system performance and user satisfaction</li>
+                        <li class="bullet-point text-gray-700">Developed and maintained content management systems using WordPress and modern deployment platforms like Netlify</li>
+                        <li class="bullet-point text-gray-700">Provided technical support and troubleshooting for web applications, ensuring minimal downtime and optimal performance</li>
+                        <li class="bullet-point text-gray-700">Collaborated closely with testing teams to implement best practices in software development lifecycle and Agile methodologies</li>
+                        <li class="bullet-point text-gray-700">Created comprehensive technical documentation and reports for project stakeholders and development teams</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Projects Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">PERSONAL PROJECTS</h2>
+                <div class="space-y-3">
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">PowerSuge-Healthcare | Healthcare Website</div>
+                        <div class="text-xs text-gray-600 mb-1">Technologies: React.js, React Router, Hooks, Bootstrap</div>
+                        <p class="text-sm text-gray-700">Developed a complete healthcare website featuring Google, email, and password authentication. Created a fully responsive design optimized for tablets and smartphones. Implemented appointment booking system with user-friendly forms and integrated patient management features.</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">SRDL Project Portfolio | Interactive Games & Simulations</div>
+                        <div class="text-xs text-gray-600 mb-1">Technologies: Three.js, ZIM.js, PIXI.js, React.js</div>
+                        <p class="text-sm text-gray-700">Developed modular 2D games and interactive educational simulations using advanced JavaScript canvas frameworks. Created engaging user interfaces and optimized performance for educational applications. Source codes are private due to confidentiality agreements.</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Zero Hunger | NGO Management System</div>
+                        <div class="text-xs text-gray-600 mb-1">Technologies: ASP.NET Core MVC, C#, MySQL</div>
+                        <p class="text-sm text-gray-700">Developed a comprehensive .NET Core MVC application for an NGO dedicated to eradicating hunger. Automated the process of collecting and distributing surplus food from restaurants to deprived communities. Implemented user-friendly interfaces for restaurants to create collection requests and for NGO staff to manage operations, assign employees, and track progress.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">EDUCATION</h2>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">American International University - Bangladesh (AIUB)</div>
+                            <div class="date-location">January 2025 - Present</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">MSc in Data Science</div>
+                        <ul class="list-disc list-inside space-y-1 ml-4 text-sm text-gray-700">
+                            <li>Currently pursuing advanced degree in Data Science</li>
+                            <li>Focusing on machine learning, data analytics, and statistical modeling</li>
+                            <li>Integrating data science concepts with web development expertise</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">American International University - Bangladesh (AIUB)</div>
+                            <div class="date-location">January 2020 - November 2024</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">BSc in Computer Science & Engineering</div>
+                        <ul class="list-disc list-inside space-y-1 ml-4 text-sm text-gray-700">
+                            <li>Graduated with honors, maintaining a CGPA of 3.73 out of 4.00</li>
+                            <li>Specialized in software engineering, web development, and database systems</li>
+                            <li>Completed comprehensive coursework in algorithms, data structures, and system design</li>
+                            <li>Engaged in practical projects involving modern web technologies and frameworks</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">Mohammadpur Mohila College</div>
+                            <div class="date-location">July 2017 - July 2019</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">Higher Secondary Certificate (HSC) - Science Group</div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">Hazirhat Millat Academy</div>
+                            <div class="date-location">January 2007 - April 2017</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">Secondary School Certificate (SSC) - Science Group</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">TECHNICAL SKILLS</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <div class="skill-category text-gray-900">Programming Languages</div>
+                        <div class="skill-list text-gray-700">• HTML5, CSS3, JavaScript, C#</div>
+                        
+                        <div class="skill-category text-gray-900">Frontend Technologies</div>
+                        <div class="skill-list text-gray-700">• React.js, React Router, React Hooks</div>
+                        
+                        <div class="skill-category text-gray-900">CSS Frameworks</div>
+                        <div class="skill-list text-gray-700">• Bootstrap, Tailwind CSS, Chakra UI</div>
+                        
+                        <div class="skill-category text-gray-900">Backend Technologies</div>
+                        <div class="skill-list text-gray-700">• ASP.NET MVC, .NET Core</div>
+                    </div>
+                    <div>
+                        <div class="skill-category text-gray-900">Interactive Frameworks</div>
+                        <div class="skill-list text-gray-700">• ZIM.js, PIXI.js, Three.js, Create.js</div>
+                        
+                        <div class="skill-category text-gray-900">Database</div>
+                        <div class="skill-list text-gray-700">• MySQL</div>
+                        
+                        <div class="skill-category text-gray-900">Development Tools</div>
+                        <div class="skill-list text-gray-700">• Git, GitHub, Postman, VS Code</div>
+                        
+                        <div class="skill-category text-gray-900">Operating Systems</div>
+                        <div class="skill-list text-gray-700">• Windows, macOS</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Competencies Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">CORE COMPETENCIES</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <div class="skill-category text-gray-900">Development Skills</div>
+                        <div class="skill-list text-gray-700">• Troubleshooting & Debugging<br>• Responsive Web Design<br>• Interactive Application Development<br>• API Integration & Testing</div>
+                        
+                        <div class="skill-category text-gray-900">Project Management</div>
+                        <div class="skill-list text-gray-700">• SDLC (Software Development Life Cycle)<br>• Agile Methodologies<br>• Quality Assurance<br>• Technical Documentation</div>
+                    </div>
+                    <div>
+                        <div class="skill-category text-gray-900">Soft Skills</div>
+                        <div class="skill-list text-gray-700">• Client Communication<br>• Team Collaboration<br>• Problem-Solving<br>• Requirement Analysis</div>
+                        
+                        <div class="skill-category text-gray-900">Specialized Areas</div>
+                        <div class="skill-list text-gray-700">• ERP Operations<br>• Content Management Systems<br>• Educational Technology<br>• Healthcare Applications</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reference Section -->
+            <div class="mb-4">
+                <h2 class="section-title text-gray-900">REFERENCE</h2>
+                <div class="space-y-3">
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Md. Zahidul Islam Robi</div>
+                        <div class="text-sm text-gray-700">Assistant Programmer, Department of ICT (DoICT)</div>
+                        <div class="text-sm text-gray-600 mt-1">
+                            <div>Mobile: +8801677857679</div>
+                            <div>Email: zahid.doict@gmail.com</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Comprehensive Protection Script
+        (function() {
+            'use strict';
+            
+            // Disable right-click context menu
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable text selection
+            document.addEventListener('selectstart', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable drag and drop
+            document.addEventListener('dragstart', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+S, Ctrl+A, Ctrl+P, Ctrl+C, Ctrl+V
+            document.addEventListener('keydown', function(e) {
+                // F12 or Ctrl+Shift+I or Ctrl+Shift+J (Developer Tools)
+                if (e.keyCode === 123 || 
+                    (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) ||
+                    // Ctrl+U (View Source)
+                    (e.ctrlKey && e.keyCode === 85) ||
+                    // Ctrl+S (Save)
+                    (e.ctrlKey && e.keyCode === 83) ||
+                    // Ctrl+A (Select All)
+                    (e.ctrlKey && e.keyCode === 65) ||
+                    // Ctrl+P (Print)
+                    (e.ctrlKey && e.keyCode === 80) ||
+                    // Ctrl+C (Copy)
+                    (e.ctrlKey && e.keyCode === 67) ||
+                    // Ctrl+V (Paste)
+                    (e.ctrlKey && e.keyCode === 86) ||
+                    // Ctrl+X (Cut)
+                    (e.ctrlKey && e.keyCode === 88) ||
+                    // Ctrl+Z (Undo)
+                    (e.ctrlKey && e.keyCode === 90) ||
+                    // F5 (Refresh)
+                    e.keyCode === 116) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            
+            // Detect developer tools
+            let devtools = {
+                open: false,
+                orientation: null
+            };
+            
+            const threshold = 160;
+            
+            setInterval(function() {
+                if (window.outerHeight - window.innerHeight > threshold || 
+                    window.outerWidth - window.innerWidth > threshold) {
+                    if (!devtools.open) {
+                        devtools.open = true;
+                        document.getElementById('devToolsWarning').style.display = 'flex';
+                        document.getElementById('protectedContent').classList.add('blurred');
+                    }
+                } else {
+                    if (devtools.open) {
+                        devtools.open = false;
+                        document.getElementById('devToolsWarning').style.display = 'none';
+                        document.getElementById('protectedContent').classList.remove('blurred');
+                    }
+                }
+            }, 500);
+            
+            // Disable print
+            window.addEventListener('beforeprint', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable Ctrl+P specifically
+            window.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.keyCode === 80) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            
+            // Clear clipboard
+            document.addEventListener('copy', function(e) {
+                e.clipboardData.setData('text/plain', '');
+                e.preventDefault();
+            });
+            
+            // Disable image saving
+            document.addEventListener('dragstart', function(e) {
+                if (e.target.tagName === 'IMG') {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable text selection with mouse
+            document.onselectstart = function() {
+                return false;
+            };
+            
+            document.onmousedown = function() {
+                return false;
+            };
+            
+            // Disable zoom
+            document.addEventListener('wheel', function(e) {
+                if (e.ctrlKey) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable pinch zoom on mobile
+            document.addEventListener('touchstart', function(e) {
+                if (e.touches.length > 1) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable double tap zoom
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function(e) {
+                let now = (new Date()).getTime();
+                if (now - lastTouchEnd <= 300) {
+                    e.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, false);
+            
+            // Blur content when window loses focus (screenshot protection)
+            window.addEventListener('blur', function() {
+                document.getElementById('protectedContent').style.filter = 'blur(10px)';
+            });
+            
+            window.addEventListener('focus', function() {
+                document.getElementById('protectedContent').style.filter = 'none';
+            });
+            
+            // Disable console access
+            Object.defineProperty(window, 'console', {
+                value: {},
+                writable: false,
+                configurable: false
+            });
+            
+            // Clear console periodically
+            setInterval(function() {
+                console.clear();
+            }, 1000);
+            
+        })();
+        
+        // Additional protection - disable common screenshot tools
+        document.addEventListener('keydown', function(e) {
+            // Windows: Alt+PrintScreen, PrintScreen
+            if (e.keyCode === 44 || (e.altKey && e.keyCode === 44)) {
+                e.preventDefault();
+                return false;
+            }
+            // Mac: Cmd+Shift+3, Cmd+Shift+4, Cmd+Shift+5
+            if (e.metaKey && e.shiftKey && (e.keyCode === 51 || e.keyCode === 52 || e.keyCode === 53)) {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+    </script>
+</body>
+</html>

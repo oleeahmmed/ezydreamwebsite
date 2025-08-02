@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional CV - MD. Ariful Hoque</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        /* Disable text selection */
+        * {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+            -webkit-touch-callout: none !important;
+            -webkit-tap-highlight-color: transparent !important;
+        }
+        
+        /* Disable drag and drop */
+        * {
+            -webkit-user-drag: none !important;
+            -khtml-user-drag: none !important;
+            -moz-user-drag: none !important;
+            -o-user-drag: none !important;
+            user-drag: none !important;
+        }
+        
+        /* Disable right-click context menu */
+        body {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.4;
+        }
+        
+        /* Disable print styles */
+        @media print {
+            body {
+                display: none !important;
+            }
+            * {
+                display: none !important;
+            }
+        }
+        
+        /* Disable F12 developer tools overlay */
+        .dev-tools-warning {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            font-size: 24px;
+            text-align: center;
+        }
+        
+        /* Blur content when dev tools detected */
+        .protected-content {
+            transition: filter 0.3s ease;
+        }
+        
+        .protected-content.blurred {
+            filter: blur(10px);
+            pointer-events: none;
+        }
+        
+        .cv-container {
+            max-width: 8.5in;
+            min-height: 11in;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #1f2937;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+        }
+
+        .job-title {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .date-location {
+            font-size: 12px;
+            color: #4b5563;
+        }
+        
+        .bullet-point {
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 4px;
+        }
+        
+        .skill-category {
+            font-weight: 600;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+        
+        .skill-list {
+            font-size: 12px;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+        
+        .photo-placeholder {
+            width: 120px;
+            height: 150px;
+            border: 2px dashed #d1d5db;
+            border-radius: 8px;
+            background-color: #f9fafb;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+            font-size: 12px;
+            text-align: center;
+        }
+        
+         .profile-photo {
+            width: 120px;
+            height: 150px;
+            border: 3px solid #e5e7eb;
+            border-radius: 12px;
+            object-fit: cover;
+            object-position: center top;
+            background-color: #f9fafb;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+                /* Disable image saving */
+        img {
+            pointer-events: none;
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-drag: none;
+        }
+        
+        /* Hide scrollbars to prevent screenshot tools */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Disable outline on focus */
+        *:focus {
+            outline: none !important;
+        }
+        
+        /* Prevent zoom */
+        body {
+            zoom: 1;
+            -moz-transform: scale(1);
+            -moz-transform-origin: 0 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4" oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
+    
+    <!-- Developer Tools Warning Overlay -->
+    <div id="devToolsWarning" class="dev-tools-warning">
+        <div>
+            <h2>Access Restricted</h2>
+            <p>Developer tools are not allowed on this page.</p>
+            <p>Please close developer tools to continue viewing.</p>
+        </div>
+    </div>
+    
+    <!-- Protected Content -->
+    <div id="protectedContent" class="protected-content">
+        <div class="cv-container p-8">
+            <!-- Header with Photo -->
+            <div class="flex items-start gap-6 mb-6">
+                <!-- Photo Section -->
+                <div class="flex-shrink-0">
+                    <img src="ariful.png" alt="MD. Ariful Hoque" class="profile-photo">
+                </div>
+                
+                <!-- Name and Contact Info -->
+                <div class="flex-1">
+                    <h1 class="text-2xl font-bold text-gray-900 mb-2">MD. ARIFUL HOQUE</h1>
+                    <div class="text-sm text-gray-600 space-y-1">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                            </svg>
+                            <span>arif.du170@gmail.com</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                            </svg>
+                            <span>01911320675</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>East Khabaspur, Faridpur Sadar, Faridpur</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">PROFILE</h2>
+                <p class="text-sm text-gray-700 text-justify leading-relaxed">
+                    Highly experienced Server Engineer and ERP Expert with over 14.8 years of comprehensive expertise in server infrastructure management, database administration, and enterprise resource planning systems. Currently serving at Ezydream Ltd since 2020, specializing in SAP B1 implementation, server optimization, and providing cutting-edge ERP solutions across diverse industries. Proven track record in managing complex server environments, ensuring system reliability, and delivering innovative technology solutions that drive business growth and operational efficiency.
+                </p>
+            </div>
+
+            <!-- Experience Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">EXPERIENCE</h2>
+                <div class="mb-4">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <div class="job-title text-gray-900">Ezydream Ltd / Server Engineer & ERP Expert</div>
+                        </div>
+                        <div class="date-location text-right">2020 - Present</div>
+                    </div>
+                    <ul class="list-disc list-inside space-y-1 ml-4">
+                        <li class="bullet-point text-gray-700">Leading server infrastructure management and maintenance across multiple business environments and client systems</li>
+                        <li class="bullet-point text-gray-700">Specialized in SAP B1 ERP system implementation, configuration, and optimization for diverse industry requirements</li>
+                        <li class="bullet-point text-gray-700">Managing Windows Server 2008 R2, Linux servers, and database systems with automated backup and recovery procedures</li>
+                        <li class="bullet-point text-gray-700">Providing expert-level ERP consultancy, user training, and system customization for business process automation</li>
+                        <li class="bullet-point text-gray-700">Designing and implementing server architecture solutions, network configurations, and security protocols</li>
+                        <li class="bullet-point text-gray-700">Troubleshooting complex server issues, performance optimization, and ensuring 99.9% system uptime</li>
+                        <li class="bullet-point text-gray-700">Developing custom ERP modules, Crystal Reports, and SQL-based solutions for client-specific requirements</li>
+                    </ul>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <div class="job-title text-gray-900">SUNCROPS LTD / Assistant Manager</div>
+                        </div>
+                        <div class="date-location text-right">Aug 2024 - Present</div>
+                    </div>
+                    <ul class="list-disc list-inside space-y-1 ml-4">
+                        <li class="bullet-point text-gray-700">Maintain CMS Server, Backup Server, Core Database, UDP Server and troubleshooting server downtime issues</li>
+                        <li class="bullet-point text-gray-700">GIS mapping system management and Railway Tracking Device monitoring and maintenance</li>
+                        <li class="bullet-point text-gray-700">Database system maintenance, automated backup systems, and Linux Server configuration</li>
+                        <li class="bullet-point text-gray-700">Network system planning, Mikrotik router configuration, and IP-based CCTV camera setup</li>
+                    </ul>
+                </div>
+
+                <div class="mb-4">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <div class="job-title text-gray-900">FAIZA BUTTON & ZIPPER LTD / Assistant Manager</div>
+                        </div>
+                        <div class="date-location text-right">Sep 2019 - Feb 2023</div>
+                    </div>
+                    <ul class="list-disc list-inside space-y-1 ml-4">
+                        <li class="bullet-point text-gray-700">SAP B1 (9.2) maintenance, troubleshooting, and C# application updates with database modifications</li>
+                        <li class="bullet-point text-gray-700">Crystal Reports development and SQL report generation for various departments</li>
+                        <li class="bullet-point text-gray-700">Comprehensive IT support including Wi-Fi, CCTV surveillance, PABX, and IP telephony systems</li>
+                    </ul>
+                </div>
+
+                <div class="mb-4">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <div class="job-title text-gray-900">LSI Industries Ltd / Manager In-Charge (IT + ERP)</div>
+                        </div>
+                        <div class="date-location text-right">Nov 2016 - Aug 2019</div>
+                    </div>
+                    <ul class="list-disc list-inside space-y-1 ml-4">
+                        <li class="bullet-point text-gray-700">Microsoft Windows Server 2008 R2 database maintenance and SAP B1 software solutions</li>
+                        <li class="bullet-point text-gray-700">Software training delivery, SQL report planning and design, Crystal report development</li>
+                        <li class="bullet-point text-gray-700">Payroll server maintenance and fingerprint data integration systems</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Projects Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">KEY PROJECTS & ACHIEVEMENTS</h2>
+                <div class="space-y-3">
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Server Infrastructure & ERP Solutions at Ezydream Ltd:</div>
+                        <p class="text-sm text-gray-700">Leading comprehensive server infrastructure management and SAP B1 ERP implementations across multiple client environments, resulting in 40% improvement in system performance and streamlined business operations for diverse industry sectors.</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Vehicle Tracking System Development:</div>
+                        <p class="text-sm text-gray-700">Designed and implemented comprehensive vehicle tracking system with GIS mapping, real-time monitoring, and automated reporting capabilities for SUNCROPS LTD.</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Database Optimization & Security Enhancement:</div>
+                        <p class="text-sm text-gray-700">Optimized database performance across multiple organizations, implemented automated backup systems, and enhanced security protocols reducing system downtime by 60%.</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Network Infrastructure Modernization:</div>
+                        <p class="text-sm text-gray-700">Modernized network infrastructure including Mikrotik router configuration, IP telephony systems, and CCTV surveillance networks for enhanced organizational connectivity.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">EDUCATION</h2>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">Daffodil International University (DIU)</div>
+                            <div class="date-location">2008</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">Bachelor of Science (BSc) - Computer Science & Engineering</div>
+                        <ul class="list-disc list-inside space-y-1 ml-4 text-sm text-gray-700">
+                            <li>Earned bachelor's degree in Computer Science & Engineering with CGPA: 3.27 out of 4</li>
+                            <li>Specialized in database management, network systems, and software development</li>
+                            <li>Completed advanced coursework in system analysis and enterprise software solutions</li>
+                            <li>Participated in various IT projects and technical workshops during academic tenure</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">Faridpur Yasin College</div>
+                            <div class="date-location">2001</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">Higher Secondary Certificate (HSC) - Science</div>
+                        <ul class="list-disc list-inside space-y-1 ml-4 text-sm text-gray-700">
+                            <li>Completed higher secondary education with Second Division, Marks: 55%</li>
+                            <li>Strong foundation in mathematics, physics, and computer fundamentals</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">Faridpur Zilla School</div>
+                            <div class="date-location">1998</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">Secondary School Certificate (SSC) - Science</div>
+                        <ul class="list-disc list-inside space-y-1 ml-4 text-sm text-gray-700">
+                            <li>Completed secondary education with First Division, Marks: 60.9%</li>
+                            <li>Excellent performance in science subjects and mathematics</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">TECHNICAL SKILLS</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <div class="skill-category text-gray-900">ERP & Database Systems</div>
+                        <div class="skill-list text-gray-700">• SAP B1 (Business One) Expert<br>• Microsoft SQL Server<br>• Crystal Reports Development<br>• Database Administration & Optimization</div>
+                        
+                        <div class="skill-category text-gray-900">Network & Infrastructure</div>
+                        <div class="skill-list text-gray-700">• CISCO CCNA Certified<br>• Linux (Red Hat Enterprise)<br>• Windows Server 2008 R2<br>• Network Design & Planning</div>
+                        
+                        <div class="skill-category text-gray-900">Programming & Development</div>
+                        <div class="skill-list text-gray-700">• C# Application Development<br>• PHP Development<br>• SQL Programming<br>• System Integration</div>
+                    </div>
+                    <div>
+                        <div class="skill-category text-gray-900">Hardware & Systems</div>
+                        <div class="skill-list text-gray-700">• Hardware & Network Support<br>• CCTV & IP Camera Systems<br>• PABX & IP Telephony<br>• Vehicle Tracking Systems</div>
+                        
+                        <div class="skill-category text-gray-900">Server & Cloud Technologies</div>
+                        <div class="skill-list text-gray-700">• CMS Server Management<br>• Backup Server Configuration<br>• UDP Server Maintenance<br>• GIS Mapping Systems</div>
+                        
+                        <div class="skill-category text-gray-900">Specializations</div>
+                        <div class="skill-list text-gray-700">• ERP Implementation & Training<br>• Database Migration & Backup<br>• Network Security & Optimization<br>• IT Project Management</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificates Section -->
+            <div class="mb-4">
+                <h2 class="section-title text-gray-900">PROFESSIONAL CERTIFICATIONS</h2>
+                <div class="space-y-3">
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Cisco Certified Network Associate (CCNA 1-4)</div>
+                        <div class="text-sm text-gray-600">Issuer: Daffodil International University</div>
+                        <div class="text-sm text-gray-700">Comprehensive networking certification covering routing, switching, and network fundamentals (July 2006 - September 2007).</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Red Hat Enterprise Linux 5.5</div>
+                        <div class="text-sm text-gray-600">Issuer: Daffodil International University</div>
+                        <div class="text-sm text-gray-700">Linux system administration and server management certification (February 2012 - March 2012).</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Database Server 2008 R2 Management & SAP B1 Maintenance</div>
+                        <div class="text-sm text-gray-600">Issuer: Lasting Spring Industries Ltd.</div>
+                        <div class="text-sm text-gray-700">Advanced database management and ERP system maintenance certification (January 2011 - April 2014).</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Comprehensive Protection Script
+        (function() {
+            'use strict';
+            
+            // Disable right-click context menu
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable text selection
+            document.addEventListener('selectstart', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable drag and drop
+            document.addEventListener('dragstart', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+S, Ctrl+A, Ctrl+P, Ctrl+C, Ctrl+V
+            document.addEventListener('keydown', function(e) {
+                // F12 or Ctrl+Shift+I or Ctrl+Shift+J (Developer Tools)
+                if (e.keyCode === 123 || 
+                    (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) ||
+                    // Ctrl+U (View Source)
+                    (e.ctrlKey && e.keyCode === 85) ||
+                    // Ctrl+S (Save)
+                    (e.ctrlKey && e.keyCode === 83) ||
+                    // Ctrl+A (Select All)
+                    (e.ctrlKey && e.keyCode === 65) ||
+                    // Ctrl+P (Print)
+                    (e.ctrlKey && e.keyCode === 80) ||
+                    // Ctrl+C (Copy)
+                    (e.ctrlKey && e.keyCode === 67) ||
+                    // Ctrl+V (Paste)
+                    (e.ctrlKey && e.keyCode === 86) ||
+                    // Ctrl+X (Cut)
+                    (e.ctrlKey && e.keyCode === 88) ||
+                    // Ctrl+Z (Undo)
+                    (e.ctrlKey && e.keyCode === 90) ||
+                    // F5 (Refresh)
+                    e.keyCode === 116) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            
+            // Detect developer tools
+            let devtools = {
+                open: false,
+                orientation: null
+            };
+            
+            const threshold = 160;
+            
+            setInterval(function() {
+                if (window.outerHeight - window.innerHeight > threshold || 
+                    window.outerWidth - window.innerWidth > threshold) {
+                    if (!devtools.open) {
+                        devtools.open = true;
+                        document.getElementById('devToolsWarning').style.display = 'flex';
+                        document.getElementById('protectedContent').classList.add('blurred');
+                    }
+                } else {
+                    if (devtools.open) {
+                        devtools.open = false;
+                        document.getElementById('devToolsWarning').style.display = 'none';
+                        document.getElementById('protectedContent').classList.remove('blurred');
+                    }
+                }
+            }, 500);
+            
+            // Disable print
+            window.addEventListener('beforeprint', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable Ctrl+P specifically
+            window.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.keyCode === 80) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            
+            // Clear clipboard
+            document.addEventListener('copy', function(e) {
+                e.clipboardData.setData('text/plain', '');
+                e.preventDefault();
+            });
+            
+            // Disable image saving
+            document.addEventListener('dragstart', function(e) {
+                if (e.target.tagName === 'IMG') {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable text selection with mouse
+            document.onselectstart = function() {
+                return false;
+            };
+            
+            document.onmousedown = function() {
+                return false;
+            };
+            
+            // Disable zoom
+            document.addEventListener('wheel', function(e) {
+                if (e.ctrlKey) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable pinch zoom on mobile
+            document.addEventListener('touchstart', function(e) {
+                if (e.touches.length > 1) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable double tap zoom
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function(e) {
+                let now = (new Date()).getTime();
+                if (now - lastTouchEnd <= 300) {
+                    e.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, false);
+            
+            // Blur content when window loses focus (screenshot protection)
+            window.addEventListener('blur', function() {
+                document.getElementById('protectedContent').style.filter = 'blur(10px)';
+            });
+            
+            window.addEventListener('focus', function() {
+                document.getElementById('protectedContent').style.filter = 'none';
+            });
+            
+            // Disable console access
+            Object.defineProperty(window, 'console', {
+                value: {},
+                writable: false,
+                configurable: false
+            });
+            
+            // Clear console periodically
+            setInterval(function() {
+                console.clear();
+            }, 1000);
+            
+        })();
+        
+        // Additional protection - disable common screenshot tools
+        document.addEventListener('keydown', function(e) {
+            // Windows: Alt+PrintScreen, PrintScreen
+            if (e.keyCode === 44 || (e.altKey && e.keyCode === 44)) {
+                e.preventDefault();
+                return false;
+            }
+            // Mac: Cmd+Shift+3, Cmd+Shift+4, Cmd+Shift+5
+            if (e.metaKey && e.shiftKey && (e.keyCode === 51 || e.keyCode === 52 || e.keyCode === 53)) {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+    </script>
+</body>
+</html>

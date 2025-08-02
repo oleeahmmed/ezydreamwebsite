@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional CV - Kazi Humira Haque</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        /* Disable text selection */
+        * {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+            -webkit-touch-callout: none !important;
+            -webkit-tap-highlight-color: transparent !important;
+        }
+        
+        /* Disable drag and drop */
+        * {
+            -webkit-user-drag: none !important;
+            -khtml-user-drag: none !important;
+            -moz-user-drag: none !important;
+            -o-user-drag: none !important;
+            user-drag: none !important;
+        }
+        
+        /* Disable right-click context menu */
+        body {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.4;
+        }
+        
+        /* Disable print styles */
+        @media print {
+            body {
+                display: none !important;
+            }
+            * {
+                display: none !important;
+            }
+        }
+        
+        /* Disable F12 developer tools overlay */
+        .dev-tools-warning {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            font-size: 24px;
+            text-align: center;
+        }
+        
+        /* Blur content when dev tools detected */
+        .protected-content {
+            transition: filter 0.3s ease;
+        }
+        
+        .protected-content.blurred {
+            filter: blur(10px);
+            pointer-events: none;
+        }
+        
+        .cv-container {
+            max-width: 8.5in;
+            min-height: 11in;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #1f2937;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+        }
+        
+        .job-title {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .date-location {
+            font-size: 12px;
+            color: #4b5563;
+        }
+        
+        .bullet-point {
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 4px;
+        }
+        
+        .skill-category {
+            font-weight: 600;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+        
+        .skill-list {
+            font-size: 12px;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+        
+        .profile-photo {
+            width: 120px;
+            height: 150px;
+            border: 3px solid #e5e7eb;
+            border-radius: 12px;
+            object-fit: cover;
+            object-position: center top;
+            background-color: #f9fafb;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Disable image saving */
+        img {
+            pointer-events: none;
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-drag: none;
+        }
+        
+        /* Hide scrollbars to prevent screenshot tools */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Disable outline on focus */
+        *:focus {
+            outline: none !important;
+        }
+        
+        /* Prevent zoom */
+        body {
+            zoom: 1;
+            -moz-transform: scale(1);
+            -moz-transform-origin: 0 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4" oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
+    
+    <!-- Developer Tools Warning Overlay -->
+    <div id="devToolsWarning" class="dev-tools-warning">
+        <div>
+            <h2>Access Restricted</h2>
+            <p>Developer tools are not allowed on this page.</p>
+            <p>Please close developer tools to continue viewing.</p>
+        </div>
+    </div>
+    
+    <!-- Protected Content -->
+    <div id="protectedContent" class="protected-content">
+        <div class="cv-container p-8">
+            <!-- Header with Photo -->
+            <div class="flex items-start gap-6 mb-6">
+                <!-- Photo Section -->
+                <div class="flex-shrink-0">
+                    <img src="Humaira.png" alt="" class="profile-photo" srcset="">
+                </div>
+                
+                <!-- Name and Contact Info -->
+                <div class="flex-1">
+                    <h1 class="text-2xl font-bold text-gray-900 mb-1">Kazi Humira Haque</h1>
+                    <h2 class="text-lg font-medium text-gray-700 mb-3">Support Officer</h2>
+                    <div class="text-sm text-gray-600 space-y-1">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                            </svg>
+                            <span>humirahaque2018@gmail.com</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                            </svg>
+                            <span>01746565019 / +8801720901785</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Ekushya Melody, 4th Floor, 14/12, Block B, Babor Road, Mohammadpur, Dhaka</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Career Objective Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">CAREER OBJECTIVE</h2>
+                <p class="text-sm text-gray-700 text-justify leading-relaxed">
+                    Professional Support Officer with valuable experience in digital marketing, web development, content writing, 
+                    data entry, and web research. Committed to providing exceptional customer support and technical assistance 
+                    with on-time delivery and 100% quality assurance. Skilled in troubleshooting, client communication, and 
+                    multi-channel support services. Dedicated to helping organizations achieve their goals through efficient 
+                    support operations and customer satisfaction excellence.
+                </p>
+            </div>
+
+            <!-- Experience Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">PROFESSIONAL EXPERIENCE</h2>
+                <div class="mb-4">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <div class="job-title text-gray-900">Ezydream Ltd / Support Officer</div>
+                        </div>
+                        <div class="date-location text-right">January 2023 - Present</div>
+                    </div>
+                    <ul class="list-disc list-inside space-y-1 ml-4">
+                        <li class="bullet-point text-gray-700">Provided comprehensive technical support and customer service to clients across multiple communication channels including email, phone, and live chat</li>
+                        <li class="bullet-point text-gray-700">Managed customer inquiries, troubleshooting technical issues, and resolving support tickets with 95% customer satisfaction rate</li>
+                        <li class="bullet-point text-gray-700">Conducted data entry, web research, and content management tasks to support various business operations and client requirements</li>
+                        <li class="bullet-point text-gray-700">Collaborated with development teams to identify and resolve software bugs, system issues, and user experience problems</li>
+                        <li class="bullet-point text-gray-700">Created and maintained comprehensive documentation, user guides, and FAQ resources to improve customer self-service capabilities</li>
+                        <li class="bullet-point text-gray-700">Implemented digital marketing support activities including SEO optimization, content writing, and social media management</li>
+                        <li class="bullet-point text-gray-700">Monitored system performance, generated reports, and provided insights to management for continuous improvement initiatives</li>
+                        <li class="bullet-point text-gray-700">Trained new support team members and established best practices for customer service excellence and technical support procedures</li>
+                        <li class="bullet-point text-gray-700">Managed escalated customer cases and worked closely with senior management to ensure timely resolution of complex issues</li>
+                        <li class="bullet-point text-gray-700">Utilized CRM systems and support tools to track customer interactions, maintain service quality, and improve response times</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Education Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">ACADEMIC QUALIFICATION</h2>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">American International University-Bangladesh</div>
+                            <div class="date-location">2015</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">Master of Engineering in Electrical & Electronic Engineering</div>
+                        <ul class="list-disc list-inside space-y-1 ml-4 text-sm text-gray-700">
+                            <li>Completed advanced engineering degree with CGPA: 3.35 out of 4.00</li>
+                            <li>Specialized in electrical systems, electronics, and engineering management</li>
+                            <li>Developed strong analytical and problem-solving skills</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">Stamford University Bangladesh</div>
+                            <div class="date-location">2012</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">Bachelor of Engineering in Electrical & Electronic Engineering</div>
+                        <ul class="list-disc list-inside space-y-1 ml-4 text-sm text-gray-700">
+                            <li>Graduated with honors, CGPA: 3.64 out of 4.00</li>
+                            <li>Comprehensive study in electrical engineering principles and applications</li>
+                            <li>Strong foundation in technical problem-solving and system analysis</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">Brahmanbaria Govt. Girls College</div>
+                            <div class="date-location">2007</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">Higher Secondary Certificate (HSC) - Science</div>
+                        <div class="text-sm text-gray-700">CGPA: 4.7 out of 5.00</div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">Sabera Sobhan Govt. Girls High School</div>
+                            <div class="date-location">2005</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">Secondary School Certificate (SSC) - Science</div>
+                        <div class="text-sm text-gray-700">CGPA: 4.63 out of 5.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Training & Certification Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">TRAINING & PROFESSIONAL DEVELOPMENT</h2>
+                <div class="space-y-3">
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Complete Website Development Course</div>
+                        <div class="text-xs text-gray-600 mb-1">Programming Hero, Banani Dhaka (2022) - 6 months</div>
+                        <p class="text-sm text-gray-700">Comprehensive training in HTML, CSS, JavaScript, MongoDB, and React.js for full-stack web development.</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Complete Digital Marketing Course</div>
+                        <div class="text-xs text-gray-600 mb-1">Samaira Skill Development & Technical Institute, Dhaka (2022) - 1 year</div>
+                        <p class="text-sm text-gray-700">Extensive training in SEO, Facebook advertising, Instagram marketing, Pinterest marketing, Twitter marketing, and Google Analytics.</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Landing Page Designer Course</div>
+                        <div class="text-xs text-gray-600 mb-1">Mpro Academy, Satkhira (2022) - 3 months</div>
+                        <p class="text-sm text-gray-700">Specialized training in Unbounce landing page design and conversion optimization techniques.</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Professional Digital Marketer Certification</div>
+                        <div class="text-xs text-gray-600 mb-1">Samaira Skill Development & Technical Institute (March 2023 - July 2023)</div>
+                        <p class="text-sm text-gray-700">Advanced certification in professional digital marketing strategies and implementation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">TECHNICAL SKILLS & SPECIALIZATIONS</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <div class="skill-category text-gray-900">Support & Customer Service</div>
+                        <div class="skill-list text-gray-700">• Technical Support & Troubleshooting<br>• Customer Relationship Management<br>• Multi-channel Communication<br>• Issue Resolution & Escalation</div>
+                        
+                        <div class="skill-category text-gray-900">Digital Marketing</div>
+                        <div class="skill-list text-gray-700">• SEO & Search Engine Marketing<br>• Social Media Marketing (SMM)<br>• Content Strategy & Writing<br>• Google Analytics & Reporting</div>
+                        
+                        <div class="skill-category text-gray-900">Web Technologies</div>
+                        <div class="skill-list text-gray-700">• HTML, CSS, JavaScript<br>• React.js & MongoDB<br>• WordPress Management<br>• Landing Page Design</div>
+                    </div>
+                    <div>
+                        <div class="skill-category text-gray-900">Data Management</div>
+                        <div class="skill-list text-gray-700">• Data Entry & Processing<br>• Web Research & Analysis<br>• Database Management<br>• Report Generation</div>
+                        
+                        <div class="skill-category text-gray-900">Professional Skills</div>
+                        <div class="skill-list text-gray-700">• Project Management<br>• Team Collaboration<br>• Documentation & Training<br>• Quality Assurance</div>
+                        
+                        <div class="skill-category text-gray-900">Tools & Software</div>
+                        <div class="skill-list text-gray-700">• CRM Systems<br>• Support Ticketing Systems<br>• Microsoft Office Suite<br>• Unbounce & Design Tools</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Language Proficiency Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">LANGUAGE PROFICIENCY</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <div class="skill-category text-gray-900">English</div>
+                        <div class="skill-list text-gray-700">Reading: Medium<br>Writing: Medium<br>Speaking: Medium</div>
+                    </div>
+                    <div>
+                        <div class="skill-category text-gray-900">Bangla</div>
+                        <div class="skill-list text-gray-700">Native Language<br>Fluent in all aspects</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal Details Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">PERSONAL DETAILS</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <div class="skill-category text-gray-900">Personal Information</div>
+                        <div class="skill-list text-gray-700">• Date of Birth: 30 September 1990<br>• Gender: Female<br>• Marital Status: Married<br>• Nationality: Bangladeshi</div>
+                    </div>
+                    <div>
+                        <div class="skill-category text-gray-900">Family Background</div>
+                        <div class="skill-list text-gray-700">• Father: Late Major Kazi Mominul Haque<br>• Mother: Syeda Shahera Momin<br>• Religion: Islam<br>• Current Location: Dhaka</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- References Section -->
+            <div class="mb-4">
+                <h2 class="section-title text-gray-900">REFERENCES</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Tauqeer Ahmad</div>
+                        <div class="text-sm text-gray-700">Senior Principal Officer</div>
+                        <div class="text-sm text-gray-700">Agrani Bank Limited</div>
+                        <div class="text-sm text-gray-600 mt-1">
+                            <div>Mobile: 01819638408</div>
+                            <div>Address: 14/12, Block-B, Babor Road, Mohammadpur, Dhaka</div>
+                            <div>Relation: Relative</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Kazi Firoz Ahmed</div>
+                        <div class="text-sm text-gray-700">Assistant Professor</div>
+                        <div class="text-sm text-gray-700">American International University-Bangladesh</div>
+                        <div class="text-sm text-gray-600 mt-1">
+                            <div>Mobile: +88 01766152535</div>
+                            <div>Relation: Professional</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Comprehensive Protection Script
+        (function() {
+            'use strict';
+            
+            // Disable right-click context menu
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable text selection
+            document.addEventListener('selectstart', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable drag and drop
+            document.addEventListener('dragstart', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+S, Ctrl+A, Ctrl+P, Ctrl+C, Ctrl+V
+            document.addEventListener('keydown', function(e) {
+                // F12 or Ctrl+Shift+I or Ctrl+Shift+J (Developer Tools)
+                if (e.keyCode === 123 || 
+                    (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) ||
+                    // Ctrl+U (View Source)
+                    (e.ctrlKey && e.keyCode === 85) ||
+                    // Ctrl+S (Save)
+                    (e.ctrlKey && e.keyCode === 83) ||
+                    // Ctrl+A (Select All)
+                    (e.ctrlKey && e.keyCode === 65) ||
+                    // Ctrl+P (Print)
+                    (e.ctrlKey && e.keyCode === 80) ||
+                    // Ctrl+C (Copy)
+                    (e.ctrlKey && e.keyCode === 67) ||
+                    // Ctrl+V (Paste)
+                    (e.ctrlKey && e.keyCode === 86) ||
+                    // Ctrl+X (Cut)
+                    (e.ctrlKey && e.keyCode === 88) ||
+                    // Ctrl+Z (Undo)
+                    (e.ctrlKey && e.keyCode === 90) ||
+                    // F5 (Refresh)
+                    e.keyCode === 116) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            
+            // Detect developer tools
+            let devtools = {
+                open: false,
+                orientation: null
+            };
+            
+            const threshold = 160;
+            
+            setInterval(function() {
+                if (window.outerHeight - window.innerHeight > threshold || 
+                    window.outerWidth - window.innerWidth > threshold) {
+                    if (!devtools.open) {
+                        devtools.open = true;
+                        document.getElementById('devToolsWarning').style.display = 'flex';
+                        document.getElementById('protectedContent').classList.add('blurred');
+                    }
+                } else {
+                    if (devtools.open) {
+                        devtools.open = false;
+                        document.getElementById('devToolsWarning').style.display = 'none';
+                        document.getElementById('protectedContent').classList.remove('blurred');
+                    }
+                }
+            }, 500);
+            
+            // Disable print
+            window.addEventListener('beforeprint', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable Ctrl+P specifically
+            window.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.keyCode === 80) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            
+            // Clear clipboard
+            document.addEventListener('copy', function(e) {
+                e.clipboardData.setData('text/plain', '');
+                e.preventDefault();
+            });
+            
+            // Disable image saving
+            document.addEventListener('dragstart', function(e) {
+                if (e.target.tagName === 'IMG') {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable text selection with mouse
+            document.onselectstart = function() {
+                return false;
+            };
+            
+            document.onmousedown = function() {
+                return false;
+            };
+            
+            // Disable zoom
+            document.addEventListener('wheel', function(e) {
+                if (e.ctrlKey) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable pinch zoom on mobile
+            document.addEventListener('touchstart', function(e) {
+                if (e.touches.length > 1) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable double tap zoom
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function(e) {
+                let now = (new Date()).getTime();
+                if (now - lastTouchEnd <= 300) {
+                    e.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, false);
+            
+            // Blur content when window loses focus (screenshot protection)
+            window.addEventListener('blur', function() {
+                document.getElementById('protectedContent').style.filter = 'blur(10px)';
+            });
+            
+            window.addEventListener('focus', function() {
+                document.getElementById('protectedContent').style.filter = 'none';
+            });
+            
+            // Disable console access
+            Object.defineProperty(window, 'console', {
+                value: {},
+                writable: false,
+                configurable: false
+            });
+            
+            // Clear console periodically
+            setInterval(function() {
+                console.clear();
+            }, 1000);
+            
+        })();
+        
+        // Additional protection - disable common screenshot tools
+        document.addEventListener('keydown', function(e) {
+            // Windows: Alt+PrintScreen, PrintScreen
+            if (e.keyCode === 44 || (e.altKey && e.keyCode === 44)) {
+                e.preventDefault();
+                return false;
+            }
+            // Mac: Cmd+Shift+3, Cmd+Shift+4, Cmd+Shift+5
+            if (e.metaKey && e.shiftKey && (e.keyCode === 51 || e.keyCode === 52 || e.keyCode === 53)) {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+    </script>
+</body>
+</html>

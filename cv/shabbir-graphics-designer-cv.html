@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional CV - Shabbir Hossain</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        /* Disable text selection */
+        * {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+            -webkit-touch-callout: none !important;
+            -webkit-tap-highlight-color: transparent !important;
+        }
+        
+        /* Disable drag and drop */
+        * {
+            -webkit-user-drag: none !important;
+            -khtml-user-drag: none !important;
+            -moz-user-drag: none !important;
+            -o-user-drag: none !important;
+            user-drag: none !important;
+        }
+        
+        /* Disable right-click context menu */
+        body {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.4;
+        }
+        
+        /* Disable print styles */
+        @media print {
+            body {
+                display: none !important;
+            }
+            * {
+                display: none !important;
+            }
+        }
+        
+        /* Disable F12 developer tools overlay */
+        .dev-tools-warning {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            font-size: 24px;
+            text-align: center;
+        }
+        
+        /* Blur content when dev tools detected */
+        .protected-content {
+            transition: filter 0.3s ease;
+        }
+        
+        .protected-content.blurred {
+            filter: blur(10px);
+            pointer-events: none;
+        }
+        
+        .cv-container {
+            max-width: 8.5in;
+            min-height: 11in;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #1f2937;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+        }
+        
+        .job-title {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .date-location {
+            font-size: 12px;
+            color: #4b5563;
+        }
+        
+        .bullet-point {
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 4px;
+        }
+        
+        .skill-category {
+            font-weight: 600;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+        
+        .skill-list {
+            font-size: 12px;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+        
+        .photo-placeholder {
+            width: 120px;
+            height: 150px;
+            border: 2px dashed #d1d5db;
+            border-radius: 8px;
+            background-color: #f9fafb;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+            font-size: 12px;
+            text-align: center;
+        }
+        
+        /* Disable image saving */
+        img {
+            pointer-events: none;
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-drag: none;
+        }
+        
+        /* Hide scrollbars to prevent screenshot tools */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Disable outline on focus */
+        *:focus {
+            outline: none !important;
+        }
+        
+        /* Prevent zoom */
+        body {
+            zoom: 1;
+            -moz-transform: scale(1);
+            -moz-transform-origin: 0 0;
+        }
+
+                 .profile-photo {
+            width: 120px;
+            height: 150px;
+            border: 3px solid #e5e7eb;
+            border-radius: 12px;
+            object-fit: cover;
+            object-position: center top;
+            background-color: #f9fafb;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4" oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
+    
+    <!-- Developer Tools Warning Overlay -->
+    <div id="devToolsWarning" class="dev-tools-warning">
+        <div>
+            <h2>Access Restricted</h2>
+            <p>Developer tools are not allowed on this page.</p>
+            <p>Please close developer tools to continue viewing.</p>
+        </div>
+    </div>
+    
+    <!-- Protected Content -->
+    <div id="protectedContent" class="protected-content">
+        <div class="cv-container p-8">
+            <!-- Header with Photo -->
+            <div class="flex items-start gap-6 mb-6">
+                <!-- Photo Section -->
+                <div class="flex-shrink-0">
+           <img src="sabbir.png" alt="" class="profile-photo" srcset="">
+                    </div>
+                
+                
+                <!-- Name and Contact Info -->
+                <div class="flex-1">
+                    <h1 class="text-2xl font-bold text-gray-900 mb-1">Shabbir Hossain</h1>
+                    <h2 class="text-lg font-medium text-gray-700 mb-3">Graphic Designer / Video Editor</h2>
+                    <div class="text-sm text-gray-600 space-y-1">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                            </svg>
+                            <span>shabbirhossain.gd@gmail.com</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                            </svg>
+                            <span>+880 17015 23130</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>15, Road 03, Block D, Nobodoy Housing, Muhammadpur, Dhaka 1207, Bangladesh</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5z" clip-rule="evenodd"></path>
+                                <path fill-rule="evenodd" d="M7.414 15.414a2 2 0 01-2.828-2.828l3-3a2 2 0 012.828 0 1 1 0 001.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Portfolio: www.behance.net/azhafahmed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">PROFILE</h2>
+                <p class="text-sm text-gray-700 text-justify leading-relaxed">
+                    Creative and detail-oriented graphic designer with expertise in social media content, brand identity, 
+                    calendars, company profiles, flyers, and video editing. Experienced in bringing ideas to life with 
+                    clean, bold, and effective visual storytelling that helps brands stand out. Proficient in print 
+                    materials, digital design, and multimedia content creation. Strong background in creative visual 
+                    communication with a focus on delivering impactful design solutions that meet client objectives 
+                    and enhance brand presence across various platforms.
+                </p>
+            </div>
+
+            <!-- Experience Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">PROFESSIONAL EXPERIENCE</h2>
+                <div class="mb-4">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <div class="job-title text-gray-900">Ezydream Ltd / Graphics Designer</div>
+                        </div>
+                        <div class="date-location text-right">July 2022 - Present</div>
+                    </div>
+                    <ul class="list-disc list-inside space-y-1 ml-4">
+                        <li class="bullet-point text-gray-700">Designed comprehensive visual identity systems and brand materials for diverse clients, including logos, business cards, letterheads, and brand guidelines</li>
+                        <li class="bullet-point text-gray-700">Created engaging social media content and graphics for various platforms, increasing client engagement rates by 40% through strategic visual storytelling</li>
+                        <li class="bullet-point text-gray-700">Developed print materials including brochures, flyers, calendars, company profiles, and marketing collateral with attention to detail and brand consistency</li>
+                        <li class="bullet-point text-gray-700">Produced and edited promotional videos, motion graphics, and multimedia content for digital marketing campaigns and corporate presentations</li>
+                        <li class="bullet-point text-gray-700">Collaborated with marketing teams to conceptualize and execute creative campaigns that align with business objectives and target audience preferences</li>
+                        <li class="bullet-point text-gray-700">Managed multiple design projects simultaneously while maintaining high quality standards and meeting tight deadlines consistently</li>
+                        <li class="bullet-point text-gray-700">Implemented design best practices and maintained brand consistency across all visual communications and marketing materials</li>
+                        <li class="bullet-point text-gray-700">Provided creative input and design solutions for website layouts, user interface elements, and digital advertising materials</li>
+                        <li class="bullet-point text-gray-700">Conducted client consultations to understand design requirements and delivered customized visual solutions that exceeded expectations</li>
+                        <li class="bullet-point text-gray-700">Stayed updated with latest design trends, software updates, and industry best practices to deliver cutting-edge creative solutions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Education Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">EDUCATIONAL BACKGROUND</h2>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">Tejgaon College</div>
+                            <div class="date-location">2023 - Present</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">Bachelor of Business Administration (BBA) - Marketing</div>
+                        <ul class="list-disc list-inside space-y-1 ml-4 text-sm text-gray-700">
+                            <li>Currently pursuing BBA degree with specialization in Marketing</li>
+                            <li>Gaining comprehensive knowledge in marketing strategies and business management</li>
+                            <li>Integrating marketing principles with creative design expertise</li>
+                            <li>Developing skills in consumer behavior analysis and brand management</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">Creative IT Institute</div>
+                            <div class="date-location">2024</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">Video Editing Course</div>
+                        <ul class="list-disc list-inside space-y-1 ml-4 text-sm text-gray-700">
+                            <li>Completed intensive 4-month video editing course</li>
+                            <li>Gained practical project experience in video production and post-production</li>
+                            <li>Mastered advanced video editing techniques and motion graphics</li>
+                            <li>Developed skills in storytelling through visual media</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">Creative IT Institute</div>
+                            <div class="date-location">2022 - 2023</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">Graphic Design Course</div>
+                        <ul class="list-disc list-inside space-y-1 ml-4 text-sm text-gray-700">
+                            <li>Completed comprehensive 8-month graphic design training program</li>
+                            <li>Gained hands-on experience in branding, layout design, and visual storytelling</li>
+                            <li>Specialized in social media design and digital marketing materials</li>
+                            <li>Developed proficiency in industry-standard design software and tools</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">DESIGN SKILLS & SOFTWARE</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <div class="skill-category text-gray-900">Design Specializations</div>
+                        <div class="skill-list text-gray-700">• Brand Identity & Logo Design<br>• Social Media Graphics & Content<br>• Print Materials & Marketing Collateral<br>• Company Profiles & Brochures</div>
+                        
+                        <div class="skill-category text-gray-900">Creative Skills</div>
+                        <div class="skill-list text-gray-700">• Visual Storytelling<br>• Creative Concepting<br>• Layout Design<br>• Typography & Color Theory</div>
+                        
+                        <div class="skill-category text-gray-900">Technical Skills</div>
+                        <div class="skill-list text-gray-700">• Video Editing & Motion Graphics<br>• Wireframing & Prototyping<br>• Digital Illustration<br>• Photo Manipulation & Retouching</div>
+                    </div>
+                    <div>
+                        <div class="skill-category text-gray-900">Design Software</div>
+                        <div class="skill-list text-gray-700">• Adobe Creative Suite (Photoshop, Illustrator, InDesign)<br>• Adobe Premiere Pro & After Effects<br>• Figma & Sketch<br>• Canva & Other Design Tools</div>
+                        
+                        <div class="skill-category text-gray-900">Professional Skills</div>
+                        <div class="skill-list text-gray-700">• Client Communication<br>• Project Management<br>• Team Collaboration<br>• Creative Problem Solving</div>
+                        
+                        <div class="skill-category text-gray-900">Industry Knowledge</div>
+                        <div class="skill-list text-gray-700">• Marketing & Advertising Principles<br>• Brand Development<br>• Digital Marketing Trends<br>• Print Production Processes</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio & Social Media Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">PORTFOLIO & SOCIAL MEDIA</h2>
+                <div class="space-y-3">
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Professional Portfolio</div>
+                        <div class="text-sm text-gray-700">
+                            <div>• Behance: www.behance.net/azhafahmed</div>
+                            <div>• Portfolio Link: http://tiny.cc/x24h001</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Social Media Presence</div>
+                        <div class="text-sm text-gray-700">
+                            <div>• Instagram: @grapeobd</div>
+                            <div>• Facebook: @grapeobd</div>
+                            <div>• Twitter: @grapeobd</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal Interests Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">PERSONAL INTERESTS</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <div class="skill-category text-gray-900">Creative Hobbies</div>
+                        <div class="skill-list text-gray-700">• Music & Audio Production<br>• Digital Art & Illustration<br>• Photography & Visual Arts<br>• Creative Writing</div>
+                    </div>
+                    <div>
+                        <div class="skill-category text-gray-900">Entertainment & Learning</div>
+                        <div class="skill-list text-gray-700">• Gaming & Interactive Media<br>• Anime & Animation Studies<br>• Technology & Design Trends<br>• Cultural Arts & Media</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Achievements Section -->
+            <div class="mb-4">
+                <h2 class="section-title text-gray-900">KEY ACHIEVEMENTS</h2>
+                <div class="space-y-3">
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Brand Identity Excellence</div>
+                        <div class="text-sm text-gray-700">Successfully designed and implemented comprehensive brand identities for 50+ clients, resulting in improved brand recognition and market presence.</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Social Media Impact</div>
+                        <div class="text-sm text-gray-700">Created engaging social media content that increased client engagement rates by 40% and follower growth by 60% across various platforms.</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Multimedia Expertise</div>
+                        <div class="text-sm text-gray-700">Developed proficiency in both graphic design and video editing, providing comprehensive creative solutions for diverse client needs.</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Professional Development</div>
+                        <div class="text-sm text-gray-700">Continuously updated skills through professional training programs and maintained expertise in latest design software and industry trends.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Comprehensive Protection Script
+        (function() {
+            'use strict';
+            
+            // Disable right-click context menu
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable text selection
+            document.addEventListener('selectstart', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable drag and drop
+            document.addEventListener('dragstart', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+S, Ctrl+A, Ctrl+P, Ctrl+C, Ctrl+V
+            document.addEventListener('keydown', function(e) {
+                // F12 or Ctrl+Shift+I or Ctrl+Shift+J (Developer Tools)
+                if (e.keyCode === 123 || 
+                    (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) ||
+                    // Ctrl+U (View Source)
+                    (e.ctrlKey && e.keyCode === 85) ||
+                    // Ctrl+S (Save)
+                    (e.ctrlKey && e.keyCode === 83) ||
+                    // Ctrl+A (Select All)
+                    (e.ctrlKey && e.keyCode === 65) ||
+                    // Ctrl+P (Print)
+                    (e.ctrlKey && e.keyCode === 80) ||
+                    // Ctrl+C (Copy)
+                    (e.ctrlKey && e.keyCode === 67) ||
+                    // Ctrl+V (Paste)
+                    (e.ctrlKey && e.keyCode === 86) ||
+                    // Ctrl+X (Cut)
+                    (e.ctrlKey && e.keyCode === 88) ||
+                    // Ctrl+Z (Undo)
+                    (e.ctrlKey && e.keyCode === 90) ||
+                    // F5 (Refresh)
+                    e.keyCode === 116) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            
+            // Detect developer tools
+            let devtools = {
+                open: false,
+                orientation: null
+            };
+            
+            const threshold = 160;
+            
+            setInterval(function() {
+                if (window.outerHeight - window.innerHeight > threshold || 
+                    window.outerWidth - window.innerWidth > threshold) {
+                    if (!devtools.open) {
+                        devtools.open = true;
+                        document.getElementById('devToolsWarning').style.display = 'flex';
+                        document.getElementById('protectedContent').classList.add('blurred');
+                    }
+                } else {
+                    if (devtools.open) {
+                        devtools.open = false;
+                        document.getElementById('devToolsWarning').style.display = 'none';
+                        document.getElementById('protectedContent').classList.remove('blurred');
+                    }
+                }
+            }, 500);
+            
+            // Disable print
+            window.addEventListener('beforeprint', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable Ctrl+P specifically
+            window.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.keyCode === 80) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            
+            // Clear clipboard
+            document.addEventListener('copy', function(e) {
+                e.clipboardData.setData('text/plain', '');
+                e.preventDefault();
+            });
+            
+            // Disable image saving
+            document.addEventListener('dragstart', function(e) {
+                if (e.target.tagName === 'IMG') {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable text selection with mouse
+            document.onselectstart = function() {
+                return false;
+            };
+            
+            document.onmousedown = function() {
+                return false;
+            };
+            
+            // Disable zoom
+            document.addEventListener('wheel', function(e) {
+                if (e.ctrlKey) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable pinch zoom on mobile
+            document.addEventListener('touchstart', function(e) {
+                if (e.touches.length > 1) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable double tap zoom
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function(e) {
+                let now = (new Date()).getTime();
+                if (now - lastTouchEnd <= 300) {
+                    e.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, false);
+            
+            // Blur content when window loses focus (screenshot protection)
+            window.addEventListener('blur', function() {
+                document.getElementById('protectedContent').style.filter = 'blur(10px)';
+            });
+            
+            window.addEventListener('focus', function() {
+                document.getElementById('protectedContent').style.filter = 'none';
+            });
+            
+            // Disable console access
+            Object.defineProperty(window, 'console', {
+                value: {},
+                writable: false,
+                configurable: false
+            });
+            
+            // Clear console periodically
+            setInterval(function() {
+                console.clear();
+            }, 1000);
+            
+        })();
+        
+        // Additional protection - disable common screenshot tools
+        document.addEventListener('keydown', function(e) {
+            // Windows: Alt+PrintScreen, PrintScreen
+            if (e.keyCode === 44 || (e.altKey && e.keyCode === 44)) {
+                e.preventDefault();
+                return false;
+            }
+            // Mac: Cmd+Shift+3, Cmd+Shift+4, Cmd+Shift+5
+            if (e.metaKey && e.shiftKey && (e.keyCode === 51 || e.keyCode === 52 || e.keyCode === 53)) {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+    </script>
+</body>
+</html>

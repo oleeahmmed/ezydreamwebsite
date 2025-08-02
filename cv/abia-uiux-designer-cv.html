@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional CV - Abia Zabran</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        /* Disable text selection */
+        * {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+            -webkit-touch-callout: none !important;
+            -webkit-tap-highlight-color: transparent !important;
+        }
+        
+        /* Disable drag and drop */
+        * {
+            -webkit-user-drag: none !important;
+            -khtml-user-drag: none !important;
+            -moz-user-drag: none !important;
+            -o-user-drag: none !important;
+            user-drag: none !important;
+        }
+        
+        /* Disable right-click context menu */
+        body {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.4;
+        }
+        
+        /* Disable print styles */
+        @media print {
+            body {
+                display: none !important;
+            }
+            * {
+                display: none !important;
+            }
+        }
+        
+        /* Disable F12 developer tools overlay */
+        .dev-tools-warning {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            font-size: 24px;
+            text-align: center;
+        }
+        
+        /* Blur content when dev tools detected */
+        .protected-content {
+            transition: filter 0.3s ease;
+        }
+        
+        .protected-content.blurred {
+            filter: blur(10px);
+            pointer-events: none;
+        }
+        
+        .cv-container {
+            max-width: 8.5in;
+            min-height: 11in;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #1f2937;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+        }
+        
+        .job-title {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .date-location {
+            font-size: 12px;
+            color: #4b5563;
+        }
+        
+        .bullet-point {
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 4px;
+        }
+        
+        .skill-category {
+            font-weight: 600;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+        
+        .skill-list {
+            font-size: 12px;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+        
+        .profile-photo {
+            width: 120px;
+            height: 150px;
+            border: 3px solid #e5e7eb;
+            border-radius: 12px;
+            object-fit: cover;
+            object-position: center top;
+            background-color: #f9fafb;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Disable image saving */
+        img {
+            pointer-events: none;
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-drag: none;
+        }
+        
+        /* Hide scrollbars to prevent screenshot tools */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Disable outline on focus */
+        *:focus {
+            outline: none !important;
+        }
+        
+        /* Prevent zoom */
+        body {
+            zoom: 1;
+            -moz-transform: scale(1);
+            -moz-transform-origin: 0 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4" oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
+    
+    <!-- Developer Tools Warning Overlay -->
+    <div id="devToolsWarning" class="dev-tools-warning">
+        <div>
+            <h2>Access Restricted</h2>
+            <p>Developer tools are not allowed on this page.</p>
+            <p>Please close developer tools to continue viewing.</p>
+        </div>
+    </div>
+    
+    <!-- Protected Content -->
+    <div id="protectedContent" class="protected-content">
+        <div class="cv-container p-8">
+            <!-- Header with Photo -->
+            <div class="flex items-start gap-6 mb-6">
+                <!-- Photo Section -->
+                <div class="flex-shrink-0">
+                    <img src="Jabran.png" alt="" class="profile-photo" srcset="">
+                </div>
+                
+                <!-- Name and Contact Info -->
+                <div class="flex-1">
+                    <h1 class="text-2xl font-bold text-gray-900 mb-1">Abia Zabran</h1>
+                    <h2 class="text-lg font-medium text-gray-700 mb-3">UI/UX Designer</h2>
+                    <div class="text-sm text-gray-600 space-y-1">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                            </svg>
+                            <span>abiazabran@gmail.com</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                            </svg>
+                            <span>01642835664</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Mohammadpur, Dhaka, Bangladesh</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">PROFILE</h2>
+                <p class="text-sm text-gray-700 text-justify leading-relaxed">
+                    Qualified and professional UI/UX Designer with expertise in creating intuitive, user-centered digital experiences. 
+                    Skilled in designing responsive, user-friendly interfaces with strong creative and analytical abilities. 
+                    Proficient in Figma for crafting modern designs and interactive prototypes that align with contemporary UI/UX standards. 
+                    Experienced in user research, wireframing, prototyping, and usability testing. A detail-oriented team player 
+                    focused on delivering seamless user experiences through thoughtful design solutions and collaborative development processes.
+                </p>
+            </div>
+
+            <!-- Experience Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">PROFESSIONAL EXPERIENCE</h2>
+                <div class="mb-4">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <div class="job-title text-gray-900">Ezydream Ltd / UI/UX Designer</div>
+                        </div>
+                        <div class="date-location text-right">July 2023 - Present</div>
+                    </div>
+                    <ul class="list-disc list-inside space-y-1 ml-4">
+                        <li class="bullet-point text-gray-700">Designed comprehensive user interfaces and user experiences for web and mobile applications, focusing on usability and modern design principles</li>
+                        <li class="bullet-point text-gray-700">Created detailed wireframes, mockups, and interactive prototypes using Figma, ensuring seamless user journeys and optimal user engagement</li>
+                        <li class="bullet-point text-gray-700">Conducted user research and usability testing to gather insights and validate design decisions, improving user satisfaction by 35%</li>
+                        <li class="bullet-point text-gray-700">Collaborated with development teams to implement responsive designs using HTML5, CSS3, and modern frameworks like React.js and Tailwind CSS</li>
+                        <li class="bullet-point text-gray-700">Developed and maintained design systems and style guides to ensure consistency across all digital products and platforms</li>
+                        <li class="bullet-point text-gray-700">Designed user-friendly interfaces for complex business applications, simplifying workflows and enhancing productivity for end users</li>
+                        <li class="bullet-point text-gray-700">Created visual designs and illustrations using Adobe Illustrator, maintaining brand consistency and visual appeal across all touchpoints</li>
+                        <li class="bullet-point text-gray-700">Participated in agile development processes, contributing to sprint planning and design reviews to ensure timely project delivery</li>
+                        <li class="bullet-point text-gray-700">Optimized user interfaces for accessibility and cross-platform compatibility, ensuring inclusive design practices</li>
+                        <li class="bullet-point text-gray-700">Mentored junior designers and provided design guidance to cross-functional teams, fostering a culture of design excellence</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Education Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">EDUCATION</h2>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">Government Graphic Arts Institute</div>
+                            <div class="date-location">2021 - 2024</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">Diploma in Engineering</div>
+                        <ul class="list-disc list-inside space-y-1 ml-4 text-sm text-gray-700">
+                            <li>Completed comprehensive engineering diploma with focus on graphic arts and design principles</li>
+                            <li>Gained expertise in visual communication, typography, and digital design methodologies</li>
+                            <li>Developed strong foundation in design software and technical illustration</li>
+                            <li>Engaged in practical projects involving user interface design and visual problem-solving</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-start mb-1">
+                            <div class="font-semibold text-sm text-gray-900">Kazi Azhar Ali College</div>
+                            <div class="date-location">2018 - 2020</div>
+                        </div>
+                        <div class="text-sm text-gray-700 mb-1">Secondary School Certificate</div>
+                        <ul class="list-disc list-inside space-y-1 ml-4 text-sm text-gray-700">
+                            <li>Completed secondary education with strong academic performance</li>
+                            <li>Developed analytical thinking and problem-solving skills</li>
+                            <li>Built foundation for technical and creative education</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">TECHNICAL SKILLS</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <div class="skill-category text-gray-900">Design Tools</div>
+                        <div class="skill-list text-gray-700">• Figma (Advanced)<br>• Adobe Illustrator<br>• Sketch<br>• Adobe XD</div>
+                        
+                        <div class="skill-category text-gray-900">Frontend Technologies</div>
+                        <div class="skill-list text-gray-700">• HTML5 & CSS3<br>• JavaScript (ES6+)<br>• React.js<br>• Responsive Web Design</div>
+                        
+                        <div class="skill-category text-gray-900">CSS Frameworks</div>
+                        <div class="skill-list text-gray-700">• Tailwind CSS<br>• Bootstrap<br>• Material-UI<br>• Styled Components</div>
+                    </div>
+                    <div>
+                        <div class="skill-category text-gray-900">UI/UX Specializations</div>
+                        <div class="skill-list text-gray-700">• User Research & Testing<br>• Wireframing & Prototyping<br>• Information Architecture<br>• Interaction Design</div>
+                        
+                        <div class="skill-category text-gray-900">Design Principles</div>
+                        <div class="skill-list text-gray-700">• UI/UX Principles<br>• Design Systems<br>• Accessibility Standards<br>• Mobile-First Design</div>
+                        
+                        <div class="skill-category text-gray-900">Soft Skills</div>
+                        <div class="skill-list text-gray-700">• Creative Problem Solving<br>• Team Collaboration<br>• Client Communication<br>• Project Management</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Languages Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">LANGUAGES</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div>
+                        <div class="skill-category text-gray-900">English</div>
+                        <div class="skill-list text-gray-700">Professional</div>
+                    </div>
+                    <div>
+                        <div class="skill-category text-gray-900">Bangla</div>
+                        <div class="skill-list text-gray-700">Native</div>
+                    </div>
+                    <div>
+                        <div class="skill-category text-gray-900">Hindi</div>
+                        <div class="skill-list text-gray-700">Conversational</div>
+                    </div>
+                    <div>
+                        <div class="skill-category text-gray-900">Urdu</div>
+                        <div class="skill-list text-gray-700">Conversational</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Design Process & Methodology Section -->
+            <div class="mb-6">
+                <h2 class="section-title text-gray-900">DESIGN PROCESS & METHODOLOGY</h2>
+                <div class="space-y-3">
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">User-Centered Design Approach</div>
+                        <div class="text-sm text-gray-700">Employ comprehensive user research methodologies including user interviews, surveys, and persona development to inform design decisions and create user-focused solutions.</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Design Thinking Process</div>
+                        <div class="text-sm text-gray-700">Utilize structured design thinking framework from empathy and problem definition through ideation, prototyping, and testing to deliver innovative design solutions.</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Agile Design Integration</div>
+                        <div class="text-sm text-gray-700">Seamlessly integrate design processes with agile development methodologies, participating in sprint planning, daily standups, and retrospectives for efficient project delivery.</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Usability Testing & Iteration</div>
+                        <div class="text-sm text-gray-700">Conduct comprehensive usability testing sessions, analyze user feedback, and iterate designs based on data-driven insights to optimize user experience.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Achievements Section -->
+            <div class="mb-4">
+                <h2 class="section-title text-gray-900">KEY ACHIEVEMENTS</h2>
+                <div class="space-y-3">
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">User Experience Optimization</div>
+                        <div class="text-sm text-gray-700">Successfully redesigned key user interfaces resulting in 35% improvement in user satisfaction scores and 25% reduction in task completion time.</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Design System Implementation</div>
+                        <div class="text-sm text-gray-700">Developed and implemented comprehensive design system that improved design consistency across 15+ products and reduced development time by 30%.</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Cross-Platform Design Excellence</div>
+                        <div class="text-sm text-gray-700">Created responsive designs that maintain visual consistency and optimal user experience across desktop, tablet, and mobile platforms.</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Collaborative Leadership</div>
+                        <div class="text-sm text-gray-700">Led design initiatives in cross-functional teams, mentoring junior designers and establishing design best practices that improved overall team productivity.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Comprehensive Protection Script
+        (function() {
+            'use strict';
+            
+            // Disable right-click context menu
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable text selection
+            document.addEventListener('selectstart', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable drag and drop
+            document.addEventListener('dragstart', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+S, Ctrl+A, Ctrl+P, Ctrl+C, Ctrl+V
+            document.addEventListener('keydown', function(e) {
+                // F12 or Ctrl+Shift+I or Ctrl+Shift+J (Developer Tools)
+                if (e.keyCode === 123 || 
+                    (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) ||
+                    // Ctrl+U (View Source)
+                    (e.ctrlKey && e.keyCode === 85) ||
+                    // Ctrl+S (Save)
+                    (e.ctrlKey && e.keyCode === 83) ||
+                    // Ctrl+A (Select All)
+                    (e.ctrlKey && e.keyCode === 65) ||
+                    // Ctrl+P (Print)
+                    (e.ctrlKey && e.keyCode === 80) ||
+                    // Ctrl+C (Copy)
+                    (e.ctrlKey && e.keyCode === 67) ||
+                    // Ctrl+V (Paste)
+                    (e.ctrlKey && e.keyCode === 86) ||
+                    // Ctrl+X (Cut)
+                    (e.ctrlKey && e.keyCode === 88) ||
+                    // Ctrl+Z (Undo)
+                    (e.ctrlKey && e.keyCode === 90) ||
+                    // F5 (Refresh)
+                    e.keyCode === 116) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            
+            // Detect developer tools
+            let devtools = {
+                open: false,
+                orientation: null
+            };
+            
+            const threshold = 160;
+            
+            setInterval(function() {
+                if (window.outerHeight - window.innerHeight > threshold || 
+                    window.outerWidth - window.innerWidth > threshold) {
+                    if (!devtools.open) {
+                        devtools.open = true;
+                        document.getElementById('devToolsWarning').style.display = 'flex';
+                        document.getElementById('protectedContent').classList.add('blurred');
+                    }
+                } else {
+                    if (devtools.open) {
+                        devtools.open = false;
+                        document.getElementById('devToolsWarning').style.display = 'none';
+                        document.getElementById('protectedContent').classList.remove('blurred');
+                    }
+                }
+            }, 500);
+            
+            // Disable print
+            window.addEventListener('beforeprint', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Disable Ctrl+P specifically
+            window.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.keyCode === 80) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            
+            // Clear clipboard
+            document.addEventListener('copy', function(e) {
+                e.clipboardData.setData('text/plain', '');
+                e.preventDefault();
+            });
+            
+            // Disable image saving
+            document.addEventListener('dragstart', function(e) {
+                if (e.target.tagName === 'IMG') {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable text selection with mouse
+            document.onselectstart = function() {
+                return false;
+            };
+            
+            document.onmousedown = function() {
+                return false;
+            };
+            
+            // Disable zoom
+            document.addEventListener('wheel', function(e) {
+                if (e.ctrlKey) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable pinch zoom on mobile
+            document.addEventListener('touchstart', function(e) {
+                if (e.touches.length > 1) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Disable double tap zoom
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function(e) {
+                let now = (new Date()).getTime();
+                if (now - lastTouchEnd <= 300) {
+                    e.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, false);
+            
+            // Blur content when window loses focus (screenshot protection)
+            window.addEventListener('blur', function() {
+                document.getElementById('protectedContent').style.filter = 'blur(10px)';
+            });
+            
+            window.addEventListener('focus', function() {
+                document.getElementById('protectedContent').style.filter = 'none';
+            });
+            
+            // Disable console access
+            Object.defineProperty(window, 'console', {
+                value: {},
+                writable: false,
+                configurable: false
+            });
+            
+            // Clear console periodically
+            setInterval(function() {
+                console.clear();
+            }, 1000);
+            
+        })();
+        
+        // Additional protection - disable common screenshot tools
+        document.addEventListener('keydown', function(e) {
+            // Windows: Alt+PrintScreen, PrintScreen
+            if (e.keyCode === 44 || (e.altKey && e.keyCode === 44)) {
+                e.preventDefault();
+                return false;
+            }
+            // Mac: Cmd+Shift+3, Cmd+Shift+4, Cmd+Shift+5
+            if (e.metaKey && e.shiftKey && (e.keyCode === 51 || e.keyCode === 52 || e.keyCode === 53)) {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+    </script>
+</body>
+</html>
